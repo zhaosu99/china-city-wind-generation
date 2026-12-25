@@ -81,15 +81,15 @@ COLORBAR_MAX_MW = 20000.0
 COLORBAR_TICK_STEP_MW = 2000.0
 COLORBAR_LABEL_PAD = 18
 
-FIGURE_SIZE = (13.5, 10.0)
+FIGURE_SIZE = (6.768, 5.008)
 MAIN_AX_RECT = [0.04, 0.06, 0.78, 0.88]
 COLORBAR_X = 0.845
 COLORBAR_WIDTH = 0.022
 INSET_WIDTH_FIG = 0.145
-INSET_TITLE_FONTSIZE = 11
+INSET_TITLE_FONTSIZE = 7
 
 SOUTH_CHINA_SEA_BOUNDS_LL = (105.0, 3.0, 125.0, 26.5)
-SOUTH_CHINA_SEA_LABEL = "South China Sea Islands"
+SOUTH_CHINA_SEA_LABEL = "South China Sea"
 
 GRATICULE_LON_RANGE = (70, 140)
 GRATICULE_LAT_RANGE = (0, 60)
@@ -106,6 +106,8 @@ INSET_GRATICULE_WIDTH = 0.35
 
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "Arial Unicode MS", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["font.size"] = 7
+plt.rcParams["legend.fontsize"] = 7
 
 
 def make_projection(definition: dict) -> dict:
@@ -553,14 +555,15 @@ def plot_city_capacity_2d(
 	if not no_data_gdf.empty:
 		legend_handles.append(Patch(facecolor=NO_DATA_COLOR, edgecolor="#A0A0A0", hatch="////", label="Outside the study area"))
 
-	base_legend = ax.legend(handles=legend_handles, loc="lower left", frameon=True)
+	base_legend = ax.legend(handles=legend_handles, loc="lower left", frameon=True, fontsize=7)
 	base_legend.get_frame().set_edgecolor("#C8C8C8")
 	base_legend.get_frame().set_linewidth(0.8)
 
 	scalar_mappable = ScalarMappable(norm=norm, cmap=cmap)
 	scalar_mappable.set_array([])
 	colorbar = fig.colorbar(scalar_mappable, cax=colorbar_ax, ticks=build_colorbar_ticks(norm.vmax))
-	colorbar.set_label("Cumulative Installed Capacity by City (MW)", labelpad=COLORBAR_LABEL_PAD)
+	colorbar.set_label("Cumulative Installed Capacity by City (MW)", labelpad=COLORBAR_LABEL_PAD, fontsize=8)
+	colorbar.ax.tick_params(labelsize=7)
 
 	plot_south_china_sea_inset(
 		fig,
