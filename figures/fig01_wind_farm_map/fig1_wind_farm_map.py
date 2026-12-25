@@ -426,7 +426,7 @@ def _plot_boundary_layers(
 	province_boundaries.plot(
 		ax=ax, color="#7F7F7F", linewidth=0.6 * scale, linestyle=(0, (4, 3)), zorder=2.2
 	)
-	grid_boundaries.plot(ax=ax, color="#2F2F2F", linewidth=0.5 * scale, linestyle="solid", zorder=2.4)
+	grid_boundaries.plot(ax=ax, color="#2F2F2F", linewidth=0.35 * scale, linestyle="solid", zorder=2.4)
 
 	if not no_data_gdf.empty:
 		no_data_gdf.plot(
@@ -549,7 +549,7 @@ def plot_city_capacity_2d(
 	legend_handles = [
 		Line2D([0], [0], color="#B8B8B8", linewidth=0.35, linestyle=(0, (3, 3)), label="City boundary"),
 		Line2D([0], [0], color="#7F7F7F", linewidth=0.7, linestyle=(0, (4, 3)), label="Province boundary"),
-		Line2D([0], [0], color="#2F2F2F", linewidth=0.75, linestyle="solid", label="Grid boundary"),
+		Line2D([0], [0], color="#2F2F2F", linewidth=0.55, linestyle="solid", label="Grid boundary"),
 		Patch(facecolor=CITY_ZERO_CAPACITY_COLOR, edgecolor="#9E9E9E", label="No wind farm recorded by 2023"),
 	]
 	if not no_data_gdf.empty:
