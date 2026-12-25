@@ -68,7 +68,7 @@ GRID_PROVINCE_GROUPS = {
 }
 
 NO_DATA_COLOR = "#F5F5F5"
-CITY_ZERO_CAPACITY_COLOR = "#FFFFFF"
+CITY_ZERO_CAPACITY_COLOR = "#EBEBEB"
 CAPACITY_COLORS = ["#F7F7F2", "#DCEFE8", "#A9D7D0", "#67B8C6", "#3C87B8", "#2457A6", "#162B6F"]
 
 MAP_X_BUFFER_RATIO = 0.03
@@ -548,11 +548,10 @@ def plot_city_capacity_2d(
 		Line2D([0], [0], color="#B8B8B8", linewidth=0.35, linestyle=(0, (3, 3)), label="City boundary"),
 		Line2D([0], [0], color="#7F7F7F", linewidth=0.7, linestyle=(0, (4, 3)), label="Province boundary"),
 		Line2D([0], [0], color="#2F2F2F", linewidth=1.0, linestyle="solid", label="Grid boundary"),
-		Line2D([0], [0], color="black", linewidth=0.75, linestyle=(0, (4, 3)), label="South China Sea dashed line"),
-		Patch(facecolor=CITY_ZERO_CAPACITY_COLOR, edgecolor="#D0D0D0", label="City with no wind farm till 2023"),
+		Patch(facecolor=CITY_ZERO_CAPACITY_COLOR, edgecolor="#9E9E9E", label="No wind farm recorded by 2023"),
 	]
 	if not no_data_gdf.empty:
-		legend_handles.append(Patch(facecolor=NO_DATA_COLOR, edgecolor="#A0A0A0", hatch="////", label="No data area"))
+		legend_handles.append(Patch(facecolor=NO_DATA_COLOR, edgecolor="#A0A0A0", hatch="////", label="Outside the study area"))
 
 	base_legend = ax.legend(handles=legend_handles, loc="lower left", frameon=True)
 	base_legend.get_frame().set_edgecolor("#C8C8C8")
