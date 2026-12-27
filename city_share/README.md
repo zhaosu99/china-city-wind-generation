@@ -94,10 +94,18 @@ single period only when it is reported jointly.
   cities are retained in the three NetCDF series but have no K,B or
   city-share parameters, and remain equal to their old aligned values in
   `generation_calibrated` and `official_aligned_generation`.
-- The old provincial affine series already exceeded the end-2023 inventory
-  capacity in many city-hours. The city-share-aligned series is worse by
-  this screen. The release tables record the counts; the statistical
-  alignment does not establish hourly physical feasibility.
+- Capacity exceedances already exist after the provincial affine correction
+  and are not created by the city-share layer. Using the capacity series
+  actually used in the reconstruction, `wind_calibrated_generation` has no
+  exceedance in 303 cities; Jiangsu Taizhou is a zero-capacity /
+  missing-onshore-component anomaly. Over 2013–2023, `generation_calibrated`
+  exceeds same-month capacity in 284 other cities (304,196 hours) plus
+  Taizhou. Against a more generous end-2023 capacity ceiling, its count is 223
+  cities / 70,106 hours (maximum 6.22x), slightly less extensive than the old
+  affine-aligned series (229 cities / 74,329 hours; maximum 14.58x), but not
+  eliminated. This is not an implication that hourly output is physically
+  validated. See `parameters/city_share/capacity_screen_summary.json` for the
+  corrected screen; an earlier inventory-based screen was invalid.
 - The official-aligned series is a constrained accounting product and must
   not be used as independent validation against the official values it was
   built to match.

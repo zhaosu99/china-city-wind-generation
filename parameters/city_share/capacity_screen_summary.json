@@ -1,0 +1,68 @@
+{
+  "period": "2013-2023",
+  "capacity_definition": "monthly cumulative onshore+offshore nameplate from city_monthly_wind_capacity.csv; 304 release cities; matches end-2023 national total 469,720.72 MW",
+  "zero_capacity_anomaly": "Jiangsu Taizhou has recorded capacity zero through 2016 while total_gen is positive; onshore_gen is NaN for 35,064 hourly values. Treat separately.",
+  "supersedes": "The earlier screen in this package using the wind-farm inventory total as capacity was invalid and is withdrawn. Inventory capacity can differ strongly from the capacity series used in the reconstruction (e.g. Beijing 59.3 vs 236.5 MW; Jiaxing 138.6 vs 720 MW).",
+  "results": {
+    "generation_calibrated": {
+      "city_hours_2013_2023": 24838512,
+      "over_same_month_capacity": {
+        "cities": 285,
+        "hours": 348023,
+        "cities_with_positive_month_capacity_only": 284,
+        "hours_excluding_zero_capacity_anomaly": 304196,
+        "max_ratio_excluding_zero_capacity": 14.477346719753546
+      },
+      "over_end_2023_capacity": {
+        "cities": 223,
+        "hours": 70106,
+        "max_ratio": 6.223156282114293
+      }
+    },
+    "official_aligned_generation": {
+      "city_hours_2013_2023": 24838512,
+      "over_same_month_capacity": {
+        "cities": 286,
+        "hours": 330851,
+        "cities_with_positive_month_capacity_only": 285,
+        "hours_excluding_zero_capacity_anomaly": 287065,
+        "max_ratio_excluding_zero_capacity": 15.890009942452338
+      },
+      "over_end_2023_capacity": {
+        "cities": 245,
+        "hours": 93739,
+        "max_ratio": 7.407351074171078
+      }
+    },
+    "old_aligned": {
+      "city_hours_2013_2023": 24838512,
+      "over_same_month_capacity": {
+        "cities": 285,
+        "hours": 360536,
+        "cities_with_positive_month_capacity_only": 284,
+        "hours_excluding_zero_capacity_anomaly": 316709,
+        "max_ratio_excluding_zero_capacity": 33.62378559312607
+      },
+      "over_end_2023_capacity": {
+        "cities": 229,
+        "hours": 74329,
+        "max_ratio": 14.577404690317438
+      }
+    },
+    "wind_calibrated_generation": {
+      "city_hours_2013_2023": 24838512,
+      "over_same_month_capacity": {
+        "cities": 1,
+        "hours": 41141,
+        "cities_with_positive_month_capacity_only": 0,
+        "hours_excluding_zero_capacity_anomaly": 0,
+        "max_ratio_excluding_zero_capacity": 0.9572920484763838
+      },
+      "over_end_2023_capacity": {
+        "cities": 1,
+        "hours": 124,
+        "max_ratio": 1.5890338313579555
+      }
+    }
+  }
+}

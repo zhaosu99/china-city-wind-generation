@@ -84,10 +84,19 @@ The following limitations are part of the method definition:
   anchored city totals plus the calibrated annual total of other cities:
   Sichuan 2015, Qinghai 2020, and Qinghai 2021. The precise values are in
   `parameters/city_share/province_year_target_adjustments.csv`.
-- The physical capacity screen still finds hours above end-2023 city
-  capacity in all three series (most severely in the aligned series). See
-  `city_share/README.md`. This is not fixed by statistical
-  alignment.
+- The city-share layer does not create a new capacity problem, but does not
+  remove the existing one. Using the monthly cumulative capacity series
+  actually used in the reconstruction, `wind_calibrated_generation` has no
+  exceedance in 303 cities; the exception is a zero-capacity/missing-component
+  anomaly for Jiangsu Taizhou. Over 2013–2023, `generation_calibrated` exceeds
+  same-month capacity in 284 other cities (304,196 hours) plus Taizhou;
+  `official_aligned_generation` in 285 other cities (287,065 hours) plus
+  Taizhou. Against the more generous end-2023 capacity ceiling the
+  `generation_calibrated` count is 223 cities / 70,106 hours (maximum 6.22x),
+  slightly less extensive than the old affine-aligned series (229 cities /
+  74,329 hours; maximum 14.58x), but not eliminated. See
+  `parameters/city_share/capacity_screen_summary.json` and
+  `city_share/README.md`.
 
 ## New code
 
