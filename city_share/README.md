@@ -79,6 +79,8 @@ single period only when it is reported jointly.
 - `official_alignment_convergence.csv` — raking convergence audit.
 - `city_share_ridge_forwardCV.csv` — 2013-only forward validation used to
   select lambda.
+- `city_share_diagnostic_2024_2025.csv` — the 38 withheld-city rows with
+  official, baseline and generation-calibrated values.
 
 `a_c` is a relative weight. The effective annual/monthly multiplier is not
 `a_c`; it is `a_c / a_bar(p,m)` and varies by province-month.
@@ -88,6 +90,10 @@ single period only when it is reported jointly.
 - The city weights are evidence-sparse: 22 of 304 cities, many with only
   one or two training years. Fixed weights of one for the other cities are
   not a claim that their shares are perfectly accurate.
+- The 30-province calibration universe excludes Xizang. The two Xizang
+  cities are retained in the three NetCDF series but have no K,B or
+  city-share parameters, and remain equal to their old aligned values in
+  `generation_calibrated` and `official_aligned_generation`.
 - The old provincial affine series already exceeded the end-2023 inventory
   capacity in many city-hours. The city-share-aligned series is worse by
   this screen. The release tables record the counts; the statistical

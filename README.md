@@ -53,6 +53,9 @@ Forward-year cross-validation using 2013–2023 selected `lambda = 0.3`.
 All other 282 cities have a fixed weight of one and must not be described as
 city-calibrated. The coefficient `a_c` is a relative weight, not a direct
 annual multiplier; its effective multiplier is `a_c / a_bar(p,m)`.
+The calibrated-province universe excludes Xizang: its two cities are
+retained in the release but have no K,B or city-share parameters and remain
+equal to their old aligned values in both later series.
 
 ## Official alignment
 
