@@ -69,6 +69,76 @@ def add_provincial_affine(monthly_pre: pd.DataFrame, kb: pd.DataFrame) -> pd.Dat
     return d
 
 
+def add_provincial_affine_capacity_b(
+    monthly_pre: pd.DataFrame,
+    kb: pd.DataFrame,
+    capacity: pd.DataFrame,
+) -> pd.DataFrame:
+    """Apply K,B with the intercept B allocated by installed capacity.
+
+    This is the generation calibration branch frozen for the 2026-12-27
+    ``Bcap_lambda0.3`` release.  The slope acts on each city's wind-calibrated
+    generation while B (MWh per province-month) is split by same-month
+    installed capacity:
+
+        Ctot(p,m)    = sum_j capacity(j,m)
+        Pbase(c,m)   = K_p * gen(c,m) + B_p * capacity(c,m) / Ctot(p,m)
+
+    ``monthly_pre`` must contain every city-month in the calibration universe,
+    including capacity-only city-months with ``gen_MWh=0``; the caller must add
+    those rows so the denominator includes all installed capacity.  Capacity
+    rows without a matching ``monthly_pre`` row do not enter the denominator.
+
+    Parameters
+    ----------
+    monthly_pre:
+        Columns ``city_id, prov, year, month, gen_MWh``.
+    kb:
+        Columns ``prov, K, B``; B is MWh per province-month.
+    capacity:
+        Columns ``city_id, year, month, cap_MW``.
+
+    Returns
+    -------
+    DataFrame with ``cap_MW``, ``Ctot_MW``, ``Yhat_total_MWh`` and
+    ``Pbase_MWh``.  ``Pbase_MWh`` sums to ``K*X_total + B`` per
+    province-month.
+    """
+    required = {"city_id", "prov", "year", "month", "gen_MWh"}
+    missing = required.difference(monthly_pre.columns)
+    if missing:
+        raise ValueError(f"monthly_pre is missing columns: {sorted(missing)}")
+    req_cap = {"city_id", "year", "month", "cap_MW"}
+    missing_cap = req_cap.difference(capacity.columns)
+    if missing_cap:
+        raise ValueError(f"capacity is missing columns: {sorted(missing_cap)}")
+    d = monthly_pre.copy()
+    c = capacity[["city_id", "year", "month", "cap_MW"]].copy()
+    if c.duplicated(["city_id", "year", "month"]).any():
+        raise ValueError("capacity has duplicate city-month keys")
+    d = d.merge(c, on=["city_id", "year", "month"], how="left", validate="many_to_one")
+    if d["cap_MW"].isna().any():
+        raise ValueError("missing installed capacity for at least one city-month")
+    if (d["cap_MW"] < 0).any():
+        raise ValueError("installed capacity must be non-negative")
+    d["Ctot_MW"] = d.groupby(["prov", "year", "month"], sort=False)["cap_MW"].transform("sum")
+    if (d["Ctot_MW"] <= 0).any():
+        raise ValueError("a province-month has zero total installed capacity")
+    d["Xp_MWh"] = d.groupby(["prov", "year", "month"], sort=False)["gen_MWh"].transform("sum")
+    kb = kb.drop_duplicates("prov").set_index("prov")
+    d["K"] = d["prov"].map(kb["K"])
+    d["B"] = d["prov"].map(kb["B"])
+    if d[["K", "B"]].isna().any().any():
+        raise ValueError("No K,B found for at least one province")
+    d["Yhat_total_MWh"] = d["K"] * d["Xp_MWh"] + d["B"]
+    d["Pbase_MWh"] = d["K"] * d["gen_MWh"] + d["B"] * d["cap_MW"] / d["Ctot_MW"]
+    if not np.allclose(d.groupby(["prov", "year", "month"], sort=False)["Pbase_MWh"].sum(),
+                        d.groupby(["prov", "year", "month"], sort=False)["Yhat_total_MWh"].first(),
+                        rtol=1e-12, atol=1e-8):
+        raise ValueError("capacity-B baseline does not conserve K*X+B")
+    return d
+
+
 def compute_calibrated_monthly(
     monthly: pd.DataFrame,
     weights: pd.DataFrame | pd.Series | Mapping[str, float],

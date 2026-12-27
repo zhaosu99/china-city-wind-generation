@@ -138,8 +138,9 @@ The following limitations are part of the method definition:
 ## New code
 
 ```text
-city_share/calibration.py   province affine helper, city-share calculation,
-                            ridge fitting and forward diagnostics helpers
+city_share/calibration.py   old wind-proportional affine helper, new
+                            add_provincial_affine_capacity_b, city-share
+                            calculation and ridge/forward-diagnostic helpers
 city_share/alignment.py     period parsing, non-negative raking and the
                             documented upward-target fallback
 city_share/README.md         mathematical and data contract details
@@ -188,6 +189,23 @@ The K,B CV uses the final 143-period grid (2013–2025; January–February
 merged) and 50 seasonally stratified 80/20 splits. The M4 selection is fixed
 before each split; `(K,B)` is re-fitted on each training fold. See
 `drivers/cv_m4.py`, `drivers/cv_base.py`.
+
+## 2024–2025 validation (separate from the release archive)
+
+The 2024–25 predictions were produced with the frozen 2013–2023 parameters:
+fixed provincial K,B, new fixed lambda=0.3 city weights, and capacity-shared B.
+They are stored separately under `m4prod/validation_2425_Bcap/` (not in the
+1989–2023 dataset or its manifest). No official year or province-month
+constraints are imposed on validation predictions.
+
+On the 38 official held-out city-year observations (22 cities), the new
+calibrated mean absolute log error is 0.1716 versus 0.1697 for the previous
+release calibrated series (essentially tied, slightly worse), while both are
+better than their no-city-weight baselines. The new method therefore does not
+improve 2024–25 validation; do not claim otherwise. Full diagnostics are in
+`validation_metrics_2024_2025_new_method.csv` and the separate directory's
+README. The old 2024–25 diagnostic belongs to the old baseline and is archived
+as `superseded_city_share_diagnostic_2024_2025.csv` in the parameter mirror.
 
 ## Repository layout
 

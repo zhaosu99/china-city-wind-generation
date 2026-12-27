@@ -59,10 +59,11 @@ with old weights. These are modest improvements. Training and forward results
 are in `parameters/city_share/city_share_training_metrics.csv` and
 `city_share_ridge_forwardCV.csv`.
 
-The old affiliate helper `add_provincial_affine` in `calibration.py` documents
-the earlier wind-proportional B branch only. The new production base is the
-frozen `monthly_scaling_factors.csv` (`old_aligned_MWh` is a legacy column
-name for `Pbase_MWh`). `compute_calibrated_monthly`, `fit_city_share_weights`
+`calibration.py` now provides `add_provincial_affine_capacity_b` for the new
+branch and retains the old `add_provincial_affine` helper for the earlier
+wind-proportional B branch only. The new production base is the frozen
+`monthly_scaling_factors.csv` (`old_aligned_MWh` is a legacy column name for
+`Pbase_MWh`). `compute_calibrated_monthly`, `fit_city_share_weights`
 and all alignment functions operate on any supplied non-negative `Pbase_MWh`.
 
 ## Two capacity-only months

@@ -10,6 +10,7 @@ from city_share.alignment import (
 )
 from city_share.calibration import (
     add_provincial_affine,
+    add_provincial_affine_capacity_b,
     compute_calibrated_monthly,
     fit_city_share_weights,
 )
@@ -44,6 +45,22 @@ def test_provincial_affine_preserves_kx_plus_b():
     assert out["Pbase_MWh"].sum() == pytest.approx(300.0)  # 2*100 + 100
     assert out["Pbase_MWh"].iloc[0] / out["Pbase_MWh"].iloc[1] == pytest.approx(4.0)
     assert out["F_pm"].nunique() == 1
+
+
+def test_capacity_b_baseline_uses_capacity_weights_and_conserves_total():
+    monthly = pd.DataFrame({
+        "city_id": ["a", "b"], "prov": ["p", "p"],
+        "year": [2023, 2023], "month": [1, 1], "gen_MWh": [80.0, 20.0],
+    })
+    capacity = pd.DataFrame({
+        "city_id": ["a", "b"], "year": [2023, 2023], "month": [1, 1],
+        "cap_MW": [10.0, 30.0],
+    })
+    out = add_provincial_affine_capacity_b(monthly, pd.DataFrame({"prov": ["p"], "K": [2.0], "B": [100.0]}), capacity)
+    # K*X = 200; B split 25/75 by capacity.
+    assert np.allclose(out["Pbase_MWh"], [185.0, 115.0])
+    assert out["Pbase_MWh"].sum() == pytest.approx(300.0)  # K*X_total + B
+    assert out["Yhat_total_MWh"].iloc[0] == pytest.approx(300.0)
 
 
 def test_raking_satisfies_anchored_rows_and_all_columns():
