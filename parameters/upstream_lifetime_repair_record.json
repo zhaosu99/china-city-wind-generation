@@ -1,0 +1,9 @@
+{
+  "rule": "effective active window [orig_year, orig_year+24] for generation; 2024 validation must exclude orig_year=1999 farms",
+  "affected_farms": 11,
+  "capacity_MW": 48.25,
+  "removed_2024_raw_generation_TWh": 0.042562835577236995,
+  "removed_share_of_2024_raw_pct": 0.007333481206835017,
+  "historical_1989_2023_changed": false,
+  "note": "earliest inventory orig_year=1999; released history ends 2023 = age year25 inclusive, so all historical wind_calibrated/generation_calibrated/official_aligned values remain valid."
+}

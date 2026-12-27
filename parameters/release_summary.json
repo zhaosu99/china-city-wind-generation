@@ -1,0 +1,79 @@
+{
+  "release_dir": "D:\\HongyuEnergy Copilot\\_run\\essd_survey\\m4prod\\data\\city_generation",
+  "n_release_cities": 304,
+  "n_series": 3,
+  "series": [
+    "wind_calibrated_generation",
+    "generation_calibrated",
+    "official_aligned_generation"
+  ],
+  "n_training_city_year_obs": 102,
+  "n_training_cities": 22,
+  "n_validation_city_year_obs": 38,
+  "n_validation_cities": 22,
+  "n_anchor_province_years": 67,
+  "n_anchor_city_year_obs": 102,
+  "n_complete_positive_province_years": 319,
+  "n_incomplete_province_years": 11,
+  "incomplete_province_years": [
+    [
+      "北京",
+      2019
+    ],
+    [
+      "北京",
+      2020
+    ],
+    [
+      "北京",
+      2021
+    ],
+    [
+      "北京",
+      2022
+    ],
+    [
+      "北京",
+      2023
+    ],
+    [
+      "四川",
+      2013
+    ],
+    [
+      "四川",
+      2014
+    ],
+    [
+      "广西",
+      2013
+    ],
+    [
+      "江西",
+      2013
+    ],
+    [
+      "河南",
+      2015
+    ],
+    [
+      "青海",
+      2013
+    ]
+  ],
+  "max_anchor_annual_rel_error": 9.999334693588935e-12,
+  "generation_calibrated_total_TWh_2013_2023": 3982.57900340411,
+  "official_aligned_total_TWh_2013_2023": 3975.6158521060042,
+  "ridge_lambda": 0.3,
+  "notes": "2026-12-27 official reporting-period correction: official Jan-Feb uses cumulative-table February (Jan is not separately reported); K,B refitted on 2013-2023 reporting periods using Jan+Feb pre-generation for the Jan-Feb period; B allocated across all cities and hours within each reported period; fixed a_c re-estimated with lambda=0.3; official_aligned re-raked on corrected official targets.",
+  "taizhou_repair_applied": "2026-12-27: corrected onshore flags and capacity factors; Jiangsu K,B refitted; output files/summary recomputed",
+  "release_summary_version": "official-period-v2_2026-12-27",
+  "n_cities_changed_calibrated_gt_1e-6_vs_previous_release": 270,
+  "n_cities_changed_aligned_gt_1e-6_vs_previous_release": 270,
+  "n_calibrated_unchanged_gt_1e-6_vs_previous_release": 34,
+  "a_c_range": [
+    0.3632867902439511,
+    2.6149260441841533
+  ],
+  "n_cities_estimated_a_c": 22
+}

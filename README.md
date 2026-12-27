@@ -3,6 +3,19 @@
 Code accompanying the manuscript **“Hourly Reconstruction of Historical Wind
 Power Generation for China's Cities”**.
 
+> **Current code and parameters: official-reporting-period v2 (2026-12-28).**
+> The provincial affine calibration is fitted on official reporting periods
+> taken from both source tables: January–February is the **cumulative-table
+> February value** (one period), and March–December use current-month values.
+> A complete unit-year has 11 periods. K and B were refitted for all 30
+> provinces, the intercept B is allocated over the whole reported period by
+> capacity-hours, and fixed city weights were re-estimated (lambda=0.3,
+> 22 cities, range 0.363–2.615). `city_share/official_periods.py` implements
+> the corrected pipeline. The old calendar-month capacity-B helper is kept
+> only for reproducing the superseded 2026-12-27 intermediate release.
+> Updated parameter tables and validation diagnostics are bundled under
+> `parameters/`.
+
 The reconstruction produces hourly, city-level wind generation for mainland
 China (1989–2023). This repository contains the earlier wind-speed and
 provincial generation calibration code and the final city-share calibration

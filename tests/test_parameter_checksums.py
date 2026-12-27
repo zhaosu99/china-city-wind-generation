@@ -23,9 +23,10 @@ def test_optimal_kb_checksum():
 
 def test_released_gen_correction_checksum():
     path = ROOT / "parameters" / "gen_correction_M4prod_final.csv"
-    # Post-Feb-fix table with the 2026-12-27 Jiangsu refit after the Taizhou
-    # onshore-flag repair (supersedes the original 38988788DB5CB660 file).
-    assert _sha_lf(path).startswith("03D2DF6BE426711A")
+    # 2026-12-28 official-reporting-period v2: K,B are refitted with
+    # January-February taken from the cumulative-table February value.
+    # Supersedes the earlier 03D2DF6BE426711A calendar-month table.
+    assert _sha_lf(path).startswith("47BDC887A73F4E27")
 
 
 def test_pre2012_table_is_utf8_and_complete():

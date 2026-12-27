@@ -1,0 +1,172 @@
+{
+  "release": "official-reporting-period-v2",
+  "date": "2026-12-27",
+  "official_targets": "Jan-Feb from cumulative-table February; Mar-Dec current-month; 11 reporting periods per year",
+  "provincial_in_sample": {
+    "official_positive_periods_only": true,
+    "n_obs": 3552,
+    "n_units": 30,
+    "pre_median_sMAPE_pct": 33.52224428752038,
+    "post_median_sMAPE_pct": 12.332468272212846,
+    "post_mean_sMAPE_pct": 12.684746757818639,
+    "median_R2": 0.891881040526675,
+    "units_below15": 23,
+    "units_below10": 10,
+    "median_gain_pp": 23.768643223864984,
+    "gain_IQR_pp": [
+      13.662719988086916,
+      33.784424228640276
+    ],
+    "median_relative_reduction_pct": 67.98354890830956
+  },
+  "provincial_oos_28": {
+    "n_obs": 616,
+    "median_sMAPE_pct": 8.675264995969268,
+    "median_R2": 0.7693752051310926,
+    "below15": 27,
+    "pooled_sMAPE_pct": {
+      "2024": 9.236910956818761,
+      "2025": 8.90820505949635
+    },
+    "pooled_ratio": {
+      "2024": 1.0154402987696967,
+      "2025": 1.015408560709313
+    }
+  },
+  "city_validation": {
+    "n": 38,
+    "prediction_input": "v2_retiredfarm_fix",
+    "smape_pct": {
+      "wind_MWh": 28.682920982973876,
+      "Pbase": 11.38284943036733,
+      "Gcal": 7.866486568322466,
+      "old_cal": 8.410269298340705
+    },
+    "mae_log": {
+      "wind_MWh": 0.625311909001276,
+      "Pbase": 0.23216364720703392,
+      "Gcal": 0.1586687514453887,
+      "old_cal": 0.16967275750038255
+    },
+    "wape_pct": {
+      "wind_MWh": 39.00161395940036,
+      "Pbase": 20.573036872166217,
+      "Gcal": 15.607890078701796,
+      "old_cal": 16.652951676078956
+    },
+    "within10pct_relative_to_official": {
+      "wind_MWh": 2.631578947368421,
+      "Pbase": 34.21052631578947,
+      "Gcal": 44.73684210526316,
+      "old_cal": 42.10526315789473
+    },
+    "better_than_new_baseline": 21,
+    "better_than_old_release": 25,
+    "by_year_mae_log_Gcal": {
+      "2024": 0.15369073591683446,
+      "2025": 0.16419987981044887
+    },
+    "by_year_mae_log_oldcal": {
+      "2024": 0.16565745797761514,
+      "2025": 0.1741342014145686
+    }
+  },
+  "training": {
+    "n": 102,
+    "mae_log": 0.15368352518319858,
+    "median_abs_log": 0.10602009811767854,
+    "rmse_log": 0.2263833623019167,
+    "mean_log_bias": -0.009787287864990103,
+    "smape_pct": 7.56791252701238,
+    "wape_pct": 12.234986355325503,
+    "within10pct": 47.05882352941176
+  },
+  "forwardCV": [
+    {
+      "lam": 0.0,
+      "n": 91,
+      "mae_log": 0.2037244322448567,
+      "smape_pct": 10.009874112358768,
+      "wape_pct": 17.047108000128844
+    },
+    {
+      "lam": 0.01,
+      "n": 91,
+      "mae_log": 0.2016254117559034,
+      "smape_pct": 9.907001291201489,
+      "wape_pct": 16.70365826679623
+    },
+    {
+      "lam": 0.03,
+      "n": 91,
+      "mae_log": 0.1989146458042015,
+      "smape_pct": 9.774308668485956,
+      "wape_pct": 16.24380842116594
+    },
+    {
+      "lam": 0.1,
+      "n": 91,
+      "mae_log": 0.1942638105299558,
+      "smape_pct": 9.548414141315096,
+      "wape_pct": 15.48866356324746
+    },
+    {
+      "lam": 0.3,
+      "n": 91,
+      "mae_log": 0.1913072993432121,
+      "smape_pct": 9.407690739099715,
+      "wape_pct": 15.345206931761938
+    },
+    {
+      "lam": 1.0,
+      "n": 91,
+      "mae_log": 0.1939490690184336,
+      "smape_pct": 9.537783094401854,
+      "wape_pct": 16.180294079693024
+    },
+    {
+      "lam": 3.0,
+      "n": 91,
+      "mae_log": 0.2016625546002393,
+      "smape_pct": 9.910468874623948,
+      "wape_pct": 17.22089390541207
+    },
+    {
+      "lam": 10.0,
+      "n": 91,
+      "mae_log": 0.2139985915111137,
+      "smape_pct": 10.508776204704596,
+      "wape_pct": 18.330652905851625
+    }
+  ],
+  "capacity_screen": {
+    "cities": 255,
+    "hours": 195342,
+    "max_ratio": 3.81049156824547,
+    "max_record": [
+      "sichuan__mianyang",
+      "2022-08-28 15:00:00",
+      56.1,
+      213.76857697857088
+    ],
+    "total_city_hours": 24717288
+  },
+  "K": {
+    "median": 1.676455927222337,
+    "min": 0.9689032500324384,
+    "max": 6.461310752156613
+  },
+  "notes": [
+    "positive official periods only for in-sample metric to match Fig.5; old release within+-10 recomputed relative to official:16/38=42.1%",
+    "Do not compare OOS pooled (28 units) with all-30 in-sample pooled; same-28 recent mean is8.36% and OOS higher."
+  ],
+  "upstream_lifetime_repair": {
+    "rule": "effective active window [orig_year, orig_year+24] for generation; 2024 validation must exclude orig_year=1999 farms",
+    "affected_farms": 11,
+    "capacity_MW": 48.25,
+    "removed_2024_raw_generation_TWh": 0.042562835577236995,
+    "removed_share_of_2024_raw_pct": 0.007333481206835017,
+    "historical_1989_2023_changed": false,
+    "note": "earliest inventory orig_year=1999; released history ends 2023 = age year25 inclusive, so all historical wind_calibrated/generation_calibrated/official_aligned values remain valid."
+  }
+}

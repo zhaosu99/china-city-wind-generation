@@ -12,6 +12,12 @@ from .alignment import (
     months_from_period,
     rake_nonnegative_matrix,
 )
+from .official_periods import (
+    add_provincial_affine_capacity_b_period,
+    compute_calibrated_period,
+    fit_affine_kb_periods,
+    reported_period_table,
+)
 
 __all__ = [
     "add_provincial_affine",
@@ -22,4 +28,8 @@ __all__ = [
     "fit_city_share_weights",
     "months_from_period",
     "rake_nonnegative_matrix",
+    "add_provincial_affine_capacity_b_period",
+    "compute_calibrated_period",
+    "fit_affine_kb_periods",
+    "reported_period_table",
 ]

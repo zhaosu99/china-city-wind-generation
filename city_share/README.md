@@ -157,3 +157,31 @@ release. Key files are `city_share_weights.csv`, `monthly_scaling_factors.csv`,
 `release_summary.json`, and `Bcap_method_change_record.json`.
 `monthly_scaling_factors.csv` has 33,842 rows; `old_aligned_MWh` is the
 legacy column name for the new capacity-weighted pre-`a_c` baseline.
+
+
+## Official-reporting-period v2 (current, 2026-12-28)
+
+The earlier calendar-month formulas above describe the superseded 2026-12-27
+intermediate release. The current API is in `official_periods.py`:
+
+- `reported_period_table(current_monthly, cumulative_february)` builds official
+  targets: January–February = the cumulative-table February value; March–December =
+  current-month values. A complete unit-year has 11 periods.
+- `fit_affine_kb_periods(pre_city_month, official_periods)` refits K,B per
+  province on positive reported periods. B is MWh per reported province-period;
+  negative intercepts are constrained to zero and K is then refitted through origin.
+- `add_provincial_affine_capacity_b_period(monthly_pre, kb, capacity)` allocates B
+  uniformly per installed MW-hour over the whole reporting period. For Jan–Feb,
+  the denominator is `sum_{m in JanFeb} sum_j C(j,m) N_m`.
+- `compute_calibrated_period(monthly, weights)` normalizes fixed a_c by the
+  Pbase-weighted mean over each reporting period, not separately by calendar month.
+
+The released v2 parameters are in `../parameters/`: 30 refitted K,B pairs
+(Shanghai, Jiangxi and Henan have B=0), 22 non-unit city weights in
+[0.363,2.615] and 282 unit weights. The 102 training city-years give MAE-log
+0.154 versus 0.244 for the unweighted capacity-allocated baseline. The final
+held-out city-year check, after excluding the 11 farms retired in 2024, gives
+0.1587 versus 0.1697 for the earlier calibrated release. Historical
+`wind_calibrated_generation` (1989–2023) is unchanged because the earliest
+commissioning year is 1999; only the 2024 validation prediction required an
+upstream retirement-window correction.

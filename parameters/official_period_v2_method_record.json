@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-27",
+  "change": "corrected official Jan-Feb targets and refitted K,B; reporting-period B allocation",
+  "lambda": 0.3,
+  "province_K_B": "both refitted on corrected official reporting periods; Shanghai, Jiangxi, Henan have B constrained to zero",
+  "city_weights": {
+    "n_estimated": 22,
+    "n_fixed_one": 282,
+    "range": [
+      0.36328679024395116,
+      2.6149260441841533
+    ]
+  },
+  "official_targets": "January-February = cumulative-table February; March-December = current-month values; annual sums reproduce national official annual totals",
+  "forward_cv": {
+    "n": 91,
+    "selected_lambda": 0.3,
+    "mae_log": 0.1913072993432121
+  },
+  "alignment": {
+    "n_anchor_city_year": 102,
+    "n_anchor_province_year": 67,
+    "n_complete_positive_province_year": 319,
+    "n_incomplete_left_at_calibrated": 11,
+    "province_year_targets_raised": [
+      {
+        "province": "四川",
+        "year": 2015,
+        "official_monthly_sum_MWh": 750000.0,
+        "anchors_official_annual_sum_MWh": 934000.0,
+        "non_anchor_generation_calibrated_annual_MWh": 144695.8934925145,
+        "adjusted_target_annual_MWh": 1078695.8934925145,
+        "target_scale_factor": 1.4382611913233527
+      },
+      {
+        "province": "青海",
+        "year": 2020,
+        "official_monthly_sum_MWh": 6100000.0,
+        "anchors_official_annual_sum_MWh": 6177000.0,
+        "non_anchor_generation_calibrated_annual_MWh": 14914.598373498768,
+        "adjusted_target_annual_MWh": 6191914.598373499,
+        "target_scale_factor": 1.0150679669464753
+      },
+      {
+        "province": "青海",
+        "year": 2021,
+        "official_monthly_sum_MWh": 9540000.0,
+        "anchors_official_annual_sum_MWh": 9676000.0,
+        "non_anchor_generation_calibrated_annual_MWh": 80836.058007868,
+        "adjusted_target_annual_MWh": 9756836.058007868,
+        "target_scale_factor": 1.0227291465417052
+      }
+    ]
+  }
+}
