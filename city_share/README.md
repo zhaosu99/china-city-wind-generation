@@ -97,8 +97,10 @@ single period only when it is reported jointly.
 - Capacity exceedances already exist after the provincial affine correction
   and are not created by the city-share layer. Using the capacity series
   actually used in the reconstruction, `wind_calibrated_generation` has no
-  exceedance in 303 cities; Jiangsu Taizhou is a zero-capacity /
-  missing-onshore-component anomaly. Over 2013–2023, `generation_calibrated`
+  exceedance in 303 cities. Jiangsu Taizhou is a capacity-coverage question:
+  its total equals offshore generation in 2013–2016 when onshore capacity and
+  onshore generation are absent, and equals onshore plus offshore from 2017;
+  the capacity table has no offshore row for Taizhou. Over 2013–2023, `generation_calibrated`
   exceeds same-month capacity in 284 other cities (304,196 hours) plus
   Taizhou. Against a more generous end-2023 capacity ceiling, its count is 223
   cities / 70,106 hours (maximum 6.22x), slightly less extensive than the old

@@ -1,7 +1,7 @@
 {
   "period": "2013-2023",
   "capacity_definition": "monthly cumulative onshore+offshore nameplate from city_monthly_wind_capacity.csv; 304 release cities; matches end-2023 national total 469,720.72 MW",
-  "zero_capacity_anomaly": "Jiangsu Taizhou has recorded capacity zero through 2016 while total_gen is positive; onshore_gen is NaN for 35,064 hourly values. Treat separately.",
+  "zero_capacity_anomaly": "Jiangsu Taizhou: the capacity table has only an onshore row (zero through 2016), while offshore_gen is positive all years. For 2013-2016 onshore_gen is NaN, total_gen equals offshore_gen exactly, and onshore capacity is zero. From 2017 onward onshore_gen is finite and total_gen = onshore_gen + offshore_gen. Total_gen is complete; this is a capacity-coverage/mapping issue for offshore capacity, not a missing total. Exclude Taizhou from a pure exceedance count until its offshore capacity is verified.",
   "supersedes": "The earlier screen in this package using the wind-farm inventory total as capacity was invalid and is withdrawn. Inventory capacity can differ strongly from the capacity series used in the reconstruction (e.g. Beijing 59.3 vs 236.5 MW; Jiaxing 138.6 vs 720 MW).",
   "results": {
     "generation_calibrated": {
