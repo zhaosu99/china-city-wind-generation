@@ -1,68 +1,81 @@
 {
   "period": "2013-2023",
-  "capacity_definition": "monthly cumulative onshore+offshore nameplate from city_monthly_wind_capacity.csv; 304 release cities; matches end-2023 national total 469,720.72 MW",
-  "zero_capacity_anomaly": "Jiangsu Taizhou: the capacity table has only an onshore row (zero through 2016), while offshore_gen is positive all years. For 2013-2016 onshore_gen is NaN, total_gen equals offshore_gen exactly, and onshore capacity is zero. From 2017 onward onshore_gen is finite and total_gen = onshore_gen + offshore_gen. Total_gen is complete; this is a capacity-coverage/mapping issue for offshore capacity, not a missing total. Exclude Taizhou from a pure exceedance count until its offshore capacity is verified.",
-  "supersedes": "The earlier screen in this package using the wind-farm inventory total as capacity was invalid and is withdrawn. Inventory capacity can differ strongly from the capacity series used in the reconstruction (e.g. Beijing 59.3 vs 236.5 MW; Jiaxing 138.6 vs 720 MW).",
-  "results": {
+  "capacity_definition": "monthly cumulative onshore+offshore nameplate from city_monthly_wind_capacity.csv; 304 release cities; end-2023 national total 469,720.72 MW; 24,838,512 city-hours",
+  "results_excluding_taizhou": {
     "generation_calibrated": {
-      "city_hours_2013_2023": 24838512,
-      "over_same_month_capacity": {
-        "cities": 285,
-        "hours": 348023,
-        "cities_with_positive_month_capacity_only": 284,
-        "hours_excluding_zero_capacity_anomaly": 304196,
-        "max_ratio_excluding_zero_capacity": 14.477346719753546
+      "same_month_capacity": {
+        "cities": 284,
+        "hours": 304196,
+        "max_ratio": 14.477346719753546
       },
-      "over_end_2023_capacity": {
-        "cities": 223,
-        "hours": 70106,
+      "end_2023_capacity": {
+        "cities": 222,
+        "hours": 69594,
         "max_ratio": 6.223156282114293
       }
     },
     "official_aligned_generation": {
-      "city_hours_2013_2023": 24838512,
-      "over_same_month_capacity": {
-        "cities": 286,
-        "hours": 330851,
-        "cities_with_positive_month_capacity_only": 285,
-        "hours_excluding_zero_capacity_anomaly": 287065,
-        "max_ratio_excluding_zero_capacity": 15.890009942452338
+      "same_month_capacity": {
+        "cities": 285,
+        "hours": 287065,
+        "max_ratio": 15.890009942452338
       },
-      "over_end_2023_capacity": {
-        "cities": 245,
-        "hours": 93739,
+      "end_2023_capacity": {
+        "cities": 244,
+        "hours": 93253,
         "max_ratio": 7.407351074171078
       }
     },
     "old_aligned": {
-      "city_hours_2013_2023": 24838512,
-      "over_same_month_capacity": {
-        "cities": 285,
-        "hours": 360536,
-        "cities_with_positive_month_capacity_only": 284,
-        "hours_excluding_zero_capacity_anomaly": 316709,
-        "max_ratio_excluding_zero_capacity": 33.62378559312607
+      "same_month_capacity": {
+        "cities": 284,
+        "hours": 316709,
+        "max_ratio": 33.62378559312607
       },
-      "over_end_2023_capacity": {
-        "cities": 229,
-        "hours": 74329,
+      "end_2023_capacity": {
+        "cities": 228,
+        "hours": 73817,
         "max_ratio": 14.577404690317438
       }
     },
     "wind_calibrated_generation": {
-      "city_hours_2013_2023": 24838512,
-      "over_same_month_capacity": {
-        "cities": 1,
-        "hours": 41141,
-        "cities_with_positive_month_capacity_only": 0,
-        "hours_excluding_zero_capacity_anomaly": 0,
-        "max_ratio_excluding_zero_capacity": 0.9572920484763838
+      "same_month_capacity": {
+        "cities": 0,
+        "hours": 0,
+        "max_ratio": 0.9572920484763838
       },
-      "over_end_2023_capacity": {
-        "cities": 1,
-        "hours": 124,
-        "max_ratio": 1.5890338313579555
+      "end_2023_capacity": {
+        "cities": 0,
+        "hours": 0,
+        "max_ratio": 0.9775762786408384
       }
     }
-  }
+  },
+  "taizhou_inventory_flag_conflict": {
+    "status": "confirmed in wind_farms_inventory_till_2023.csv; Taizhou excluded pending upstream flag/capacity repair",
+    "inventory_rows_total": 11073,
+    "conflicting_rows": 2,
+    "conflicting_farm_ids": [
+      2519,
+      3457
+    ],
+    "conflicting_years": [
+      2013,
+      2015
+    ],
+    "conflicting_capacities_MW": [
+      20.0,
+      80.0
+    ],
+    "conflict": "both rows have 陆海1-2=1 (onshore) but onshore_flag=0 (offshore); they are the only two such conflicts in the entire inventory",
+    "all_13_taizhou_inventory_rows": {
+      "陆海1-2": 1,
+      "onshore_flag_count_0": 2,
+      "onshore_flag_count_1": 11,
+      "inventory_onshore_capacity_2023_final_MW": 390.75
+    },
+    "generation_pattern": "2013-2016 total_gen equals offshore_gen exactly and onshore_gen is NaN (35,064 h); from 2017 total_gen=onshore_gen+offshore_gen; total_gen is complete. The offshore label before 2017 is therefore a flag-propagation error.",
+    "capacity_table_pattern": "city_monthly_wind_capacity.csv contains only onshore rows for Taizhou: zero through 2016 and 100 MW by 2020-2023, whereas inventory onshore total is 390.75 MW by 2021-2023. The capacity table also needs audit."
+  },
+  "withdrawn_previous_screen": "An earlier screen using wind-farm inventory totals as capacity was invalid and withdrawn. Inventory capacity differs from the monthly capacity series used in reconstruction (Beijing 59.3 vs 236.5 MW; Jiaxing 138.6 vs720)."
 }

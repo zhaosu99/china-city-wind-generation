@@ -86,18 +86,21 @@ The following limitations are part of the method definition:
   `parameters/city_share/province_year_target_adjustments.csv`.
 - The city-share layer does not create a new capacity problem, but does not
   remove the existing one. Using the monthly cumulative capacity series
-  actually used in the reconstruction, `wind_calibrated_generation` has no
-  exceedance in 303 cities; the exception is a capacity-coverage question for
-  Jiangsu Taizhou. Its total equals offshore generation in 2013–2016 (when
-  onshore capacity and onshore generation are absent), and equals onshore plus
-  offshore from 2017; the capacity table has no offshore row for Taizhou.
-  Over 2013–2023, `generation_calibrated` exceeds
-  same-month capacity in 284 other cities (304,196 hours) plus Taizhou;
-  `official_aligned_generation` in 285 other cities (287,065 hours) plus
-  Taizhou. Against the more generous end-2023 capacity ceiling the
-  `generation_calibrated` count is 223 cities / 70,106 hours (maximum 6.22x),
-  slightly less extensive than the old affine-aligned series (229 cities /
-  74,329 hours; maximum 14.58x), but not eliminated. See
+  actually used in the reconstruction, and excluding Jiangsu Taizhou pending
+  an upstream flag repair, `wind_calibrated_generation` has no exceedance.
+  Taizhou's inventory contains 13 onshore records and no offshore record; two
+  of its records (20 MW in 2013 and 80 MW in 2015) have the sole two
+  `onshore_flag=0` conflicts with `陆海1-2=1` among all 11,073 inventory rows.
+  Its 2013–2016 `offshore_gen` is therefore misclassified onshore output, and
+  its capacity table also disagrees with the inventory. Over 2013–2023 on the
+  remaining 303 cities, `generation_calibrated` exceeds same-month capacity in
+  284 cities (304,196 hours, max 14.48x); `official_aligned_generation` in 285
+  cities (287,065 hours, max 15.89x); the old aligned series in 284 cities
+  (316,709 hours, max 33.62x). Against the more generous end-2023 capacity
+  ceiling, the counts are 222 cities / 69,594 hours for generation-calibrated
+  (max 6.22x), 244 / 93,253 for official-aligned (max 7.41x), and 228 / 73,817
+  for old aligned (max 14.58x). The city-share layer slightly reduces but does
+  not eliminate the exceedance. See
   `parameters/city_share/capacity_screen_summary.json` and
   `city_share/README.md`.
 

@@ -96,16 +96,21 @@ single period only when it is reported jointly.
   `generation_calibrated` and `official_aligned_generation`.
 - Capacity exceedances already exist after the provincial affine correction
   and are not created by the city-share layer. Using the capacity series
-  actually used in the reconstruction, `wind_calibrated_generation` has no
-  exceedance in 303 cities. Jiangsu Taizhou is a capacity-coverage question:
-  its total equals offshore generation in 2013–2016 when onshore capacity and
-  onshore generation are absent, and equals onshore plus offshore from 2017;
-  the capacity table has no offshore row for Taizhou. Over 2013–2023, `generation_calibrated`
-  exceeds same-month capacity in 284 other cities (304,196 hours) plus
-  Taizhou. Against a more generous end-2023 capacity ceiling, its count is 223
-  cities / 70,106 hours (maximum 6.22x), slightly less extensive than the old
-  affine-aligned series (229 cities / 74,329 hours; maximum 14.58x), but not
-  eliminated. This is not an implication that hourly output is physically
+  actually used in the reconstruction and excluding Jiangsu Taizhou,
+  `wind_calibrated_generation` has no exceedance. Taizhou is an upstream
+  inventory flag conflict: all 13 Jiangsu Taizhou records are onshore by
+  `陆海1-2=1`, but its 2013 (20 MW) and 2015 (80 MW) records are the only two
+  rows among 11,073 with `onshore_flag=0`. For 2013–2016 its offshore_gen
+  therefore equals total_gen while onshore_gen is NaN; from 2017
+  total = onshore + offshore. Its capacity table also disagrees with the
+  inventory. Over 2013–2023 on the remaining 303 cities, `generation_calibrated`
+  exceeds same-month capacity in 284 cities (304,196 hours, max 14.48x);
+  `official_aligned_generation` in 285 cities (287,065 hours, max 15.89x), and
+  the old aligned series in 284 cities (316,709 hours, max 33.62x). Against a
+  generous end-2023 capacity ceiling, the generation-calibrated count is 222
+  cities / 69,594 hours (max 6.22x), slightly less extensive than the old
+  aligned series (228 / 73,817, max 14.58x), but not eliminated. This is not an
+  implication that hourly output is physically
   validated. See `parameters/city_share/capacity_screen_summary.json` for the
   corrected screen; an earlier inventory-based screen was invalid.
 - The official-aligned series is a constrained accounting product and must
