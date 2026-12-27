@@ -94,25 +94,25 @@ single period only when it is reported jointly.
   cities are retained in the three NetCDF series but have no K,B or
   city-share parameters, and remain equal to their old aligned values in
   `generation_calibrated` and `official_aligned_generation`.
-- Capacity exceedances already exist after the provincial affine correction
-  and are not created by the city-share layer. Using the capacity series
-  actually used in the reconstruction and excluding Jiangsu Taizhou,
-  `wind_calibrated_generation` has no exceedance. Taizhou is an upstream
-  inventory flag conflict: all 13 Jiangsu Taizhou records are onshore by
-  `陆海1-2=1`, but its 2013 (20 MW) and 2015 (80 MW) records are the only two
-  rows among 11,073 with `onshore_flag=0`. For 2013–2016 its offshore_gen
-  therefore equals total_gen while onshore_gen is NaN; from 2017
-  total = onshore + offshore. Its capacity table also disagrees with the
-  inventory. Over 2013–2023 on the remaining 303 cities, `generation_calibrated`
-  exceeds same-month capacity in 284 cities (304,196 hours, max 14.48x);
-  `official_aligned_generation` in 285 cities (287,065 hours, max 15.89x), and
-  the old aligned series in 284 cities (316,709 hours, max 33.62x). Against a
-  generous end-2023 capacity ceiling, the generation-calibrated count is 222
-  cities / 69,594 hours (max 6.22x), slightly less extensive than the old
-  aligned series (228 / 73,817, max 14.58x), but not eliminated. This is not an
-  implication that hourly output is physically
-  validated. See `parameters/city_share/capacity_screen_summary.json` for the
-  corrected screen; an earlier inventory-based screen was invalid.
+- After the confirmed Jiangsu Taizhou onshore-flag repair, the monthly-capacity
+  screen for all 304 cities in 2013–2023 finds zero exceedance for
+  `wind_calibrated_generation` (max ratios 0.96 to same-month and 0.98 to
+  end-2023 capacity). Exceedances appear after the provincial affine step:
+  `generation_calibrated` exceeds same-month capacity in 285 cities /
+  304,298 hours (max 14.48x; 223 / 69,625, max 6.22x against end-2023
+  capacity); `official_aligned_generation` in 286 / 287,128 (max 15.89x) or
+  245 / 93,278 (max 7.41x). The old released affine series exceeds in 285 /
+  360,536. The city-share layer slightly reduces but does not eliminate the
+  exceedance; this is not evidence that hourly output is physically validated.
+  See `parameters/city_share/capacity_screen_summary.json`.
+- Jiangsu Taizhou repair: all 13 Taizhou records are onshore; IDs 2519 and 3457
+  (20+80 MW) had the only two conflicting onshore_flag values among 11,073
+  rows. Flags and Taizhou onshore capacity-adjustment factors were corrected;
+  the corrected wind-calibrated total is 0.316152 TWh over 2013–2023 (was
+  0.810212), with offshore variables removed and no capacity exceedance.
+  Jiangsu's K,B were refitted: K=1.358000888, B=66,470.583 MWh/month, n=112,
+  R2=0.9270. All Jiangsu `generation_calibrated` and
+  `official_aligned_generation` outputs were rebuilt.
 - The official-aligned series is a constrained accounting product and must
   not be used as independent validation against the official values it was
   built to match.

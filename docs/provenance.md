@@ -79,7 +79,7 @@ The released city dataset was then produced by
 | File | SHA256 (LF-normalized prefix) | Note |
 |---|---|---|
 | `parameters/optimal_kb_M4.csv` | `5ece24c6b98680db` | 120 rows; exact `k`, `b`, `w_smape` match HPC `M4/selection.csv` (max abs diff 0.0) |
-| `parameters/gen_correction_M4prod_final.csv` | `38988788db5cb660` | released production `(K,B)`; numeric content identical to the post-Feb-fix HPC file |
+| `parameters/gen_correction_M4prod_final.csv` | `03d2df6be426711a` | post-Feb-fix production `(K,B)` after the 2026-12-27 Jiangsu refit following the Taizhou onshore-flag repair; the pre-repair file hash was `38988788db5cb660` |
 | HPC pre-Feb copy (`...gen_correction_M4prod.csv.beforeFebFix`) | `03f716ece73140e0` | pre-Feb-fix; differs in the constrained rows (Jiangxi/Henan negative intercepts) |
 | HPC `M4/gen_correction.csv` | `75295276dd5de7c7` | production-style unconstrained fit from the M2/M4 comparison run; **not** the released file and not a CV-fold output |
 

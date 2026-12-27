@@ -23,8 +23,9 @@ def test_optimal_kb_checksum():
 
 def test_released_gen_correction_checksum():
     path = ROOT / "parameters" / "gen_correction_M4prod_final.csv"
-    # Post-Feb-fix released table (NOT the older pre-Feb 3128FFB1 file).
-    assert _sha_lf(path).startswith("38988788DB5CB660")
+    # Post-Feb-fix table with the 2026-12-27 Jiangsu refit after the Taizhou
+    # onshore-flag repair (supersedes the original 38988788DB5CB660 file).
+    assert _sha_lf(path).startswith("03D2DF6BE426711A")
 
 
 def test_pre2012_table_is_utf8_and_complete():

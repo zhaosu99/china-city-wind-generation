@@ -1,0 +1,179 @@
+{
+  "files": {
+    "D:\\港大博士资料\\wind data paper\\wind_farms_inventory_till_2023.csv": {
+      "before_sha256": "0ad5124d12f0666a68ca29c8bb32e057de6de0dfabe89169322f0e512746245d",
+      "after_sha256": "1b00b4cfe51d41b93ee55d781e481366fac0342e3b505760c414ed1f11aa049e",
+      "rows": 11073
+    },
+    "D:\\港大博士资料\\wind data paper\\DATA_INPUT\\wind_farms_inventory_till_2023.csv": {
+      "before_sha256": "97d84918c45cbde17904c221d58dcc4072b648086671763088d198cd6233318d",
+      "after_sha256": "cb622a1e098caf0313905704e398a8e15a11b04e99ea10fc4e1d04e9ff763756",
+      "rows": 11073
+    },
+    "D:\\港大博士资料\\wind data paper\\DATA_INPUT\\wind_farms_inventory_till_2023_with_elevation.csv": {
+      "before_sha256": "b6cc930ce0044eb3cb8bb88db9e44878ffd8a2e42b0aae152404520f433faa59",
+      "after_sha256": "1a5ecd8710aefb888d5e2de11179088d8ddf1f3a314a9df4082b586482ac5c5f",
+      "rows": 11073
+    },
+    "D:\\港大博士资料\\wind data paper\\_2024_2025_extension\\inventory_for_run_2024_2025.csv": {
+      "before_sha256": "5e4504eea2182dcbdc9662e0d4bd0f2b2380e4d2d9b634d55a9e3077d796d1dd",
+      "after_sha256": "68397e26b02cdb1a9c2f462b45053d05aac110b9770cf4b5cc47a47f448992aa",
+      "rows": 13469
+    },
+    "D:\\港大博士资料\\wind data paper\\风电场信息-2023.csv": {
+      "before_sha256": "ffe1c64e409e981f11f444b52274c20c2087925884da6a7f19a58e636639327c",
+      "after_sha256": "427616b08094d29f697562affe468fa310539c85d4a5d7d03627c5378a052764",
+      "rows": 11073
+    },
+    "D:\\港大博士资料\\wind data paper\\city_capacity_adjust_info.csv": {
+      "before_sha256": "5ebeb85c50b96b2ba301a8a0bf264e297d0038f4477a9c9970b17608a03cb41b",
+      "after_sha256": "9bfd4b75dd7b7d896d309982e319e733fc4e39b84477a13ea232a7ae1b293144",
+      "rows": 610
+    },
+    "D:\\港大博士资料\\wind data paper\\DATA_INPUT\\city_capacity_adjust_info.csv": {
+      "before_sha256": "5ebeb85c50b96b2ba301a8a0bf264e297d0038f4477a9c9970b17608a03cb41b",
+      "after_sha256": "9bfd4b75dd7b7d896d309982e319e733fc4e39b84477a13ea232a7ae1b293144",
+      "rows": 610
+    }
+  },
+  "inventory_changes": [
+    {
+      "file": "D:\\港大博士资料\\wind data paper\\wind_farms_inventory_till_2023.csv",
+      "encoding": "gbk",
+      "before": [
+        {
+          "风电场ID": "2519",
+          "年": "2013",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "1",
+          "onshore_flag": "0",
+          "风电场装机MW": "20"
+        },
+        {
+          "风电场ID": "3457",
+          "年": "2015",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "1",
+          "onshore_flag": "0",
+          "风电场装机MW": "80"
+        }
+      ]
+    },
+    {
+      "file": "D:\\港大博士资料\\wind data paper\\DATA_INPUT\\wind_farms_inventory_till_2023.csv",
+      "encoding": "gbk",
+      "before": [
+        {
+          "风电场ID": "2519",
+          "年": "2013",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "2",
+          "onshore_flag": "0",
+          "风电场装机MW": "20"
+        },
+        {
+          "风电场ID": "3457",
+          "年": "2015",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "2",
+          "onshore_flag": "0",
+          "风电场装机MW": "80"
+        }
+      ]
+    },
+    {
+      "file": "D:\\港大博士资料\\wind data paper\\DATA_INPUT\\wind_farms_inventory_till_2023_with_elevation.csv",
+      "encoding": "gbk",
+      "before": [
+        {
+          "风电场ID": "2519",
+          "年": "2013",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "2",
+          "onshore_flag": "0",
+          "风电场装机MW": "20.0"
+        },
+        {
+          "风电场ID": "3457",
+          "年": "2015",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "2",
+          "onshore_flag": "0",
+          "风电场装机MW": "80.0"
+        }
+      ]
+    },
+    {
+      "file": "D:\\港大博士资料\\wind data paper\\_2024_2025_extension\\inventory_for_run_2024_2025.csv",
+      "encoding": "utf-8-sig",
+      "before": [
+        {
+          "风电场ID": "2519",
+          "年": "2024",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "1",
+          "onshore_flag": "0",
+          "风电场装机MW": "20.0"
+        },
+        {
+          "风电场ID": "3457",
+          "年": "2024",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "1",
+          "onshore_flag": "0",
+          "风电场装机MW": "80.0"
+        }
+      ]
+    },
+    {
+      "file": "D:\\港大博士资料\\wind data paper\\风电场信息-2023.csv",
+      "encoding": "gbk",
+      "before": [
+        {
+          "风电场ID": "2519",
+          "年": "2013",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "2",
+          "风电场装机MW": "20"
+        },
+        {
+          "风电场ID": "3457",
+          "年": "2015",
+          "省简称": "江苏",
+          "市全称": "泰州市",
+          "陆海1-2": "2",
+          "风电场装机MW": "80"
+        }
+      ]
+    }
+  ],
+  "factor_changes_summary": {
+    "D:\\港大博士资料\\wind data paper\\city_capacity_adjust_info.csv": {
+      "changed_months": 132,
+      "2013_2016_factor": 0.0,
+      "factor_2023_12": 0.2559181062060141
+    },
+    "D:\\港大博士资料\\wind data paper\\DATA_INPUT\\city_capacity_adjust_info.csv": {
+      "changed_months": 132,
+      "2013_2016_factor": 0.0,
+      "factor_2023_12": 0.2559181062060141
+    }
+  },
+  "reference_farm_info": {
+    "province": "江苏",
+    "city": "泰州",
+    "inventory_rows_after": 13,
+    "all_陆海1_2_equal_1": true,
+    "inventory_capacity_final_MW": 390.75,
+    "sources_that_still_disagreed_before": "DATA_INPUT plain and elevation inventory had 陆海1-2=2 for IDs 2519 and 3457; root inventory, extension inventory and raw 风电场信息-2023.csv had 陆海1-2=1 only in some files. After repair all targeted copies have both fields =1."
+  }
+}

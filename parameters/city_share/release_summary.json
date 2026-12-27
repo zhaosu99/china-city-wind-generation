@@ -1,0 +1,73 @@
+{
+  "release_dir": "D:\\HongyuEnergy Copilot\\_run\\essd_survey\\m4prod\\data\\city_generation",
+  "n_release_cities": 304,
+  "n_series": 3,
+  "series": [
+    "wind_calibrated_generation",
+    "generation_calibrated",
+    "official_aligned_generation"
+  ],
+  "n_training_city_year_obs": 102,
+  "n_training_cities": 22,
+  "n_validation_city_year_obs": 38,
+  "n_validation_cities": 22,
+  "n_anchor_province_years": 67,
+  "n_anchor_city_year_obs": 102,
+  "n_complete_positive_province_years": 319,
+  "n_incomplete_province_years": 11,
+  "incomplete_province_years": [
+    [
+      "北京",
+      2019
+    ],
+    [
+      "北京",
+      2020
+    ],
+    [
+      "北京",
+      2021
+    ],
+    [
+      "北京",
+      2022
+    ],
+    [
+      "北京",
+      2023
+    ],
+    [
+      "四川",
+      2013
+    ],
+    [
+      "四川",
+      2014
+    ],
+    [
+      "广西",
+      2013
+    ],
+    [
+      "江西",
+      2013
+    ],
+    [
+      "河南",
+      2015
+    ],
+    [
+      "青海",
+      2013
+    ]
+  ],
+  "max_anchor_annual_rel_error": 2.220446049250313e-16,
+  "n_cities_changed_calibrated_gt_1e-6": 132,
+  "n_cities_changed_aligned_gt_1e-6": 302,
+  "n_calibrated_unchanged_gt_1e-6": 172,
+  "generation_calibrated_total_TWh_2013_2023": 3945.2870007749616,
+  "official_aligned_total_TWh_2013_2023": 3977.0175888260133,
+  "ridge_lambda": 0.3,
+  "notes": "Three-series release with 2026-12-27 Jiangsu Taizhou inventory/capacity-factor repair and Jiangsu K,B refit; all Jiangsu outputs and affected parameter tables rebuilt.",
+  "taizhou_repair_applied": "2026-12-27: corrected onshore flags and capacity factors; Jiangsu K,B refitted; output files/summary recomputed"
+}

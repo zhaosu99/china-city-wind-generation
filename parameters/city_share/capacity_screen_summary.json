@@ -1,40 +1,43 @@
 {
+  "date": "2026-12-27",
+  "stage": "after Taizhou onshore-flag and capacity-adjustment-factor repair; Jiangsu K,B refitted",
   "period": "2013-2023",
-  "capacity_definition": "monthly cumulative onshore+offshore nameplate from city_monthly_wind_capacity.csv; 304 release cities; end-2023 national total 469,720.72 MW; 24,838,512 city-hours",
-  "results_excluding_taizhou": {
+  "capacity_definition": "monthly cumulative onshore+offshore nameplate from city_monthly_wind_capacity.csv; 304 release cities; end-2023 total 469,720.72 MW; 24,838,512 city-hours",
+  "scope": "All 304 cities, including the repaired Jiangsu Taizhou series. Actual monthly capacity table is unchanged; Taizhou onshore adjustment factors were recomputed from the corrected inventory and actual capacity.",
+  "results": {
     "generation_calibrated": {
       "same_month_capacity": {
-        "cities": 284,
-        "hours": 304196,
+        "cities": 285,
+        "hours": 304298,
         "max_ratio": 14.477346719753546
       },
       "end_2023_capacity": {
-        "cities": 222,
-        "hours": 69594,
+        "cities": 223,
+        "hours": 69625,
         "max_ratio": 6.223156282114293
       }
     },
     "official_aligned_generation": {
       "same_month_capacity": {
-        "cities": 285,
-        "hours": 287065,
+        "cities": 286,
+        "hours": 287128,
         "max_ratio": 15.890009942452338
       },
       "end_2023_capacity": {
-        "cities": 244,
-        "hours": 93253,
+        "cities": 245,
+        "hours": 93278,
         "max_ratio": 7.407351074171078
       }
     },
     "old_aligned": {
       "same_month_capacity": {
-        "cities": 284,
-        "hours": 316709,
-        "max_ratio": 33.62378559312607
+        "cities": 285,
+        "hours": 360536,
+        "max_ratio": 56.65221379339879
       },
       "end_2023_capacity": {
-        "cities": 228,
-        "hours": 73817,
+        "cities": 229,
+        "hours": 74329,
         "max_ratio": 14.577404690317438
       }
     },
@@ -51,31 +54,18 @@
       }
     }
   },
-  "taizhou_inventory_flag_conflict": {
-    "status": "confirmed in wind_farms_inventory_till_2023.csv; Taizhou excluded pending upstream flag/capacity repair",
-    "inventory_rows_total": 11073,
-    "conflicting_rows": 2,
-    "conflicting_farm_ids": [
+  "taizhou_repair": {
+    "farm_ids": [
       2519,
       3457
     ],
-    "conflicting_years": [
-      2013,
-      2015
-    ],
-    "conflicting_capacities_MW": [
-      20.0,
-      80.0
-    ],
-    "conflict": "both rows have 陆海1-2=1 (onshore) but onshore_flag=0 (offshore); they are the only two such conflicts in the entire inventory",
-    "all_13_taizhou_inventory_rows": {
-      "陆海1-2": 1,
-      "onshore_flag_count_0": 2,
-      "onshore_flag_count_1": 11,
-      "inventory_onshore_capacity_2023_final_MW": 390.75
-    },
-    "generation_pattern": "2013-2016 total_gen equals offshore_gen exactly and onshore_gen is NaN (35,064 h); from 2017 total_gen=onshore_gen+offshore_gen; total_gen is complete. The offshore label before 2017 is therefore a flag-propagation error.",
-    "capacity_table_pattern": "city_monthly_wind_capacity.csv contains only onshore rows for Taizhou: zero through 2016 and 100 MW by 2020-2023, whereas inventory onshore total is 390.75 MW by 2021-2023. The capacity table also needs audit."
+    "capacity_MW_reclassified": 100.0,
+    "all_13_inventory_farms_onshore": true,
+    "wind_calibrated_old_TWh": 0.8102117230771326,
+    "wind_calibrated_new_TWh": 0.3161518951115925,
+    "new_Jiangsu_K": 1.35800088809822,
+    "new_Jiangsu_B_MWh_per_month": 66470.583023326,
+    "residual": "wind_calibrated_generation now has zero exceedance; generation_calibrated still has 304,298 h exceeding same-month capacity (285 cities), so the upstream flag issue is fixed but the nonphysical hourly shape of the statistical generation correction remains."
   },
-  "withdrawn_previous_screen": "An earlier screen using wind-farm inventory totals as capacity was invalid and withdrawn. Inventory capacity differs from the monthly capacity series used in reconstruction (Beijing 59.3 vs 236.5 MW; Jiaxing 138.6 vs720)."
+  "withdrawn_screen": "The earlier inventory-capacity screen and all its counts are withdrawn."
 }
