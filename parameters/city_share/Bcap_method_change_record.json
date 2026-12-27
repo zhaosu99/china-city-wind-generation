@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-27",
+  "change": "generation_calibrated and official_aligned_generation rebuilt on capacity-weighted B allocation with refitted fixed a_c",
+  "lambda": 0.3,
+  "province_K_B": "unchanged from Taizhou-repaired release",
+  "city_weights": {
+    "type": "one fixed relative weight per city; no annual coefficients",
+    "n_estimated": 22,
+    "n_fixed_one": 282,
+    "old_range": [
+      0.3816161808571056,
+      2.9724234456435226
+    ],
+    "new_range": [
+      0.4264286254564964,
+      2.652050935284056
+    ]
+  },
+  "training_2_3_metrics_note": "102 city-year official observations, 22 cities; see calibration_parameters/training_metrics_table.csv in the working directory and README",
+  "forward_cv": {
+    "scheme": "expanding window: predict each 2018-2023 year using only earlier years (n=91)",
+    "selected_lambda": 0.3,
+    "new_mae_log": 0.193914164,
+    "old_mae_log": 0.208004
+  },
+  "alignment": {
+    "n_anchor_city_year": 102,
+    "n_anchor_province_year": 67,
+    "n_complete_positive_province_year": 319,
+    "n_incomplete_left_at_calibrated": 11,
+    "max_anchor_annual_rel_error": 9.991785177021484e-12,
+    "raking_converged_67": true,
+    "province_year_targets_raised": [
+      {
+        "province": "四川",
+        "year": 2015,
+        "official_monthly_sum_MWh": 750000.0,
+        "anchors_official_annual_sum_MWh": 934000.0,
+        "non_anchor_generation_calibrated_annual_MWh": 162277.5943251492,
+        "adjusted_target_annual_MWh": 1096277.5943251492,
+        "target_scale_factor": 1.461703459100199
+      },
+      {
+        "province": "青海",
+        "year": 2020,
+        "official_monthly_sum_MWh": 6100000.0,
+        "anchors_official_annual_sum_MWh": 6177000.0,
+        "non_anchor_generation_calibrated_annual_MWh": 15626.005688290112,
+        "adjusted_target_annual_MWh": 6192626.00568829,
+        "target_scale_factor": 1.015184591096441
+      },
+      {
+        "province": "青海",
+        "year": 2021,
+        "official_monthly_sum_MWh": 9540000.0,
+        "anchors_official_annual_sum_MWh": 9676000.0,
+        "non_anchor_generation_calibrated_annual_MWh": 81638.71717428975,
+        "adjusted_target_annual_MWh": 9757638.71717429,
+        "target_scale_factor": 1.022813282722672
+      }
+    ]
+  },
+  "hourly_capacity_assumption": "B is spread uniformly over hours in proportion to installed capacity: B * C_city,total / (sum C * N_hours).",
+  "caution": "The hourly screen is conditional on this within-month allocation rule. Changing the within-month rule materially changes exceedance-hour counts."
+}

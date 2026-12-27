@@ -61,13 +61,20 @@
       2013
     ]
   ],
-  "max_anchor_annual_rel_error": 2.220446049250313e-16,
-  "n_cities_changed_calibrated_gt_1e-6": 132,
-  "n_cities_changed_aligned_gt_1e-6": 302,
-  "n_calibrated_unchanged_gt_1e-6": 172,
+  "max_anchor_annual_rel_error": 9.991785177021484e-12,
   "generation_calibrated_total_TWh_2013_2023": 3945.2870007749616,
-  "official_aligned_total_TWh_2013_2023": 3977.0175888260133,
+  "official_aligned_total_TWh_2013_2023": 3976.9484625487994,
   "ridge_lambda": 0.3,
-  "notes": "Three-series release with 2026-12-27 Jiangsu Taizhou inventory/capacity-factor repair and Jiangsu K,B refit; all Jiangsu outputs and affected parameter tables rebuilt.",
-  "taizhou_repair_applied": "2026-12-27: corrected onshore flags and capacity factors; Jiangsu K,B refitted; output files/summary recomputed"
+  "notes": "2026-12-27 B-by-capacity generation recalibration: provincial K,B unchanged; B allocated proportional to same-month installed capacity and uniformly across hours; fixed city weights a_c re-estimated with lambda=0.3; official_aligned_generation re-raked on new calibrated series. Taizhou repair is also included.",
+  "taizhou_repair_applied": "2026-12-27: corrected onshore flags and capacity factors; Jiangsu K,B refitted; output files/summary recomputed",
+  "release_summary_version": "Bcap_lambda0.3_2026-12-27",
+  "n_cities_changed_calibrated_gt_1e-6_vs_previous_release": 270,
+  "n_cities_changed_aligned_gt_1e-6_vs_previous_release": 270,
+  "n_calibrated_unchanged_gt_1e-6_vs_previous_release": 34,
+  "Bcap_change_notes": "B allocation change only; K,B unchanged from the TZ-repaired values. a_c is one fixed relative parameter per city (22 estimated, 282 fixed at one).",
+  "a_c_range": [
+    0.4264286254564964,
+    2.652050935284056
+  ],
+  "n_cities_estimated_a_c": 22
 }

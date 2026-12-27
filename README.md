@@ -22,40 +22,61 @@ The current dataset has three cumulative series. The old series names
 - `wind_calibrated_generation` is the old `calibration_generation` renamed:
   the direct model output after wind-speed calibration and operational
   adjustments, before any generation-level calibration.
-- `generation_calibrated` adds the new city-share correction to the old
-  provincial affine calibration. It is the series for independent
-  evaluation.
+- `generation_calibrated` applies the capacity-weighted allocation of the
+  affine intercept B and a fixed relative city weight a_c to the fixed
+  provincial K,B. It is the series for independent evaluation.
 - `official_aligned_generation` adds the official city-year and
   province-month constraints. It is a constrained accounting product, not
   independent validation data.
 
 ## City-share calibration
 
-The fixed provincial affine relation is the earlier `G_corr = K G + B`.
-For 2013–2023 the city-share correction is applied as
+The fixed provincial affine relation is `G_corr = K G + B`. For 2013–2023,
+the production release allocates the affine intercept `B` by same-month
+installed capacity and then applies one fixed relative city weight `a_c` per
+city:
 
 ```text
-F(p,m)      = K_p + B_p / X(p,m)
-a_bar(p,m)  = sum_j [ X(j,m) / X(p,m) ] * a_j
-G_cal(c,t)  = G_old(c,t) * a_c / a_bar(p,m)
+Pbase(c,t) = K_p * Gwind(c,t) + B_p * C(c,m) / [sum_j C(j,m) * N_m]
+
+a_bar(p,m) = sum_{c,t in m} Pbase(c,t) * a_c
+             / sum_{c,t in m} Pbase(c,t)
+
+G_cal(c,t) = Pbase(c,t) * a_c / a_bar(p,m)
 ```
 
-`X(j,m)` is the wind-calibrated monthly generation of city `j`; `G_old` is
-the old provincial-affine aligned series; and `G_cal` is
-`generation_calibrated`. Within each province-month, the weighted mean
-`a_bar` enforces conservation of the old provincial total exactly.
+`C(c,m)` is total monthly installed wind capacity (onshore + offshore), and
+`N_m` is the number of hours in the month. The same `B` increment per MW is
+added at **every hour** of the month, not only in high-wind hours. Within each
+province-month, the weighted mean `a_bar` enforces conservation of `KX+B`
+exactly. `G_cal` is `generation_calibrated`.
 
-The relative weights `a_c` were fitted on **102 city-year observations in 22
-cities over 2013–2023** (the single 2012 Zhongwei observation is excluded
-because the provincial affine calibration starts in 2013). The objective is
-the sum of squared log annual residual plus `lambda * sum(log(a_c)^2)`.
-Forward-year cross-validation using 2013–2023 selected `lambda = 0.3`.
-All other 282 cities have a fixed weight of one and must not be described as
-city-calibrated. The coefficient `a_c` is a relative weight, not a direct
-annual multiplier; its effective multiplier is `a_c / a_bar(p,m)`.
-The calibrated-province universe excludes Xizang: its two cities are
-retained in the release but have no K,B or city-share parameters and remain
-equal to their old aligned values in both later series.
+The fixed weights `a_c` were re-estimated on this new base using the same
+**102 city-year observations in 22 cities over 2013–2023** (the single 2012
+Zhongwei observation is excluded because the provincial affine calibration
+starts in 2013). The objective is the sum of squared log annual residuals plus
+`lambda * sum(log(a_c)^2)`. Expanding-window forward validation (train on
+years before each test year; evaluate 2018–2023; 91 city-years) selects
+`lambda = 0.3` on the new base as well. All other 282 cities have a fixed
+weight of one and must not be described as city-calibrated. The coefficient
+`a_c` is a relative weight, not a direct annual multiplier; its effective
+multiplier is `a_c / a_bar(p,m)` and varies by province-month. There is one
+fixed `a_c` per city, not annual coefficients. The new range is 0.426–2.652
+(previous release 0.381–2.972). Training mean absolute log error is 0.1592
+(previous release 0.1684; new base with old weights 0.1603); forward-validation
+mean absolute log error is 0.1939 (previous 0.2080).
+
+The calibrated-province universe excludes Xizang: its two cities are retained
+in the release but have no K,B or city-share parameters and remain equal to
+their old aligned values in both later series. Two capacity-only months
+(Zhangye 2020-11/12) are included in the new calibrated series because capacity
+is recorded there even though the wind-calibrated series starts in 2021.
+
+The production release was frozen as `Bcap_lambda0.3_2026-12-27`. The original
+wind-proportional affine helper (`add_provincial_affine`) remains in
+`city_share/calibration.py` for reproducing the earlier branch only; the new
+capacity-B branch and full audit are documented in
+`parameters/city_share/Bcap_method_change_record.json` and the dataset README.
 
 ## Official alignment
 
@@ -84,18 +105,24 @@ The following limitations are part of the method definition:
   anchored city totals plus the calibrated annual total of other cities:
   Sichuan 2015, Qinghai 2020, and Qinghai 2021. The precise values are in
   `parameters/city_share/province_year_target_adjustments.csv`.
-- After the Taizhou onshore-flag repair (2026-12-27), the capacity screen uses
-  the monthly cumulative capacity series actually used in the reconstruction,
-  for all 304 cities and 24,838,512 city-hours in 2013–2023.
-  `wind_calibrated_generation` has no exceedance (max ratios 0.96 to same-month
-  capacity and 0.98 to end-2023 capacity). The provincial affine correction
-  introduces exceedances: `generation_calibrated` exceeds same-month capacity
-  in 285 cities / 304,298 hours (max 14.48x); against end-2023 capacity the
-  count is 223 cities / 69,625 hours (max 6.22x). `official_aligned_generation`
-  exceeds in 286 cities / 287,128 hours (max 15.89x) or 245 / 93,278 (max
-  7.41x) against end-2023 capacity. The old released affine series exceeds in
-  285 cities / 360,536 hours. The city-share layer does not create these
-  exceedances and slightly reduces them, but does not eliminate them.
+- After the B-by-capacity recalibration and Taizhou repair (2026-12-27), the
+  capacity screen uses monthly cumulative installed capacity for all 304
+  cities (2013–2023). `wind_calibrated_generation` has no exceedance (max
+  ratio 0.96 to same-month capacity; 0.98 to end-2023 capacity). The new
+  `generation_calibrated` exceeds same-month capacity in 237 cities /
+  166,129 hours (max 3.69x); against end-2023 capacity the count is 195 /
+  51,360 (max 2.82x). The new `official_aligned_generation` exceeds in 253 /
+  170,347 hours (max 6.61x; 201 / 69,786 max 6.61x against end-2023 capacity).
+  The historical old affine series exceeds in 285 cities / 360,536 hours.
+  These screens are descriptive and conditional on the stated uniform
+  B-per-MW-hour allocation; they are not operating-history validation.
+- The capacity-weighted allocation of `B` materially changes city shares: 270
+  of 302 calibrated cities changed total 2013–2023 generation by more than
+  1e-6 MWh relative to the previous release. Only 22 cities have official
+  annual observations used for fitting; the city-level accuracy of the others
+  is not independently validated. This is a method revision, not a small
+  refit. See `parameters/city_share/capacity_screen_summary.json`,
+  `parameters/city_share/release_summary.json`, and `city_share/README.md`.
 - Jiangsu Taizhou repair: all 13 Jiangsu Taizhou farms are onshore by
   陆海1-2=1; among 11,073 inventory rows only farm IDs 2519 (2013, 20 MW) and
   3457 (2015, 80 MW) had onshore_flag=0. Those flags and the Taizhou onshore

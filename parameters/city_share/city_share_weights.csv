@@ -17,7 +17,7 @@ anhui__wuhu,安徽,芜湖市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-
 anhui__xuancheng,安徽,宣城市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 beijing__beijing,北京,北京市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 chongqing__chongqing,重庆,重庆市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-fujian__fuzhou,福建,福州市,0.6493288601572208,True,2,2,2021;2022,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+fujian__fuzhou,福建,福州市,0.6720471225408609,True,2,2,2021;2022,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 fujian__longyan,福建,龙岩市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 fujian__nanping,福建,南平市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 fujian__ningde,福建,宁德市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -30,7 +30,7 @@ gansu__baiyin,甘肃,白银市,1.0,False,0,0,,a_c fixed at 1 (no qualifying abov
 gansu__dingxi,甘肃,定西市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 gansu__jiayuguan,甘肃,嘉峪关市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 gansu__jinchang,甘肃,金昌市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-gansu__jiuquan,甘肃,酒泉市,1.1411874337190755,True,5,5,2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+gansu__jiuquan,甘肃,酒泉市,1.2219622846475413,True,5,5,2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 gansu__lanzhou,甘肃,兰州市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 gansu__longnan,甘肃,陇南市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 gansu__pingliang,甘肃,平凉市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -52,7 +52,7 @@ guangdong__shantou,广东,汕头市,1.0,False,0,0,,a_c fixed at 1 (no qualifying
 guangdong__shanwei,广东,汕尾市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 guangdong__shaoguan,广东,韶关市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 guangdong__shenzhen,广东,深圳市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-guangdong__yangjiang,广东,阳江市,0.5631893952458558,True,2,2,2021;2022,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+guangdong__yangjiang,广东,阳江市,0.589668073087912,True,2,2,2021;2022,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 guangdong__yunfu,广东,云浮市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 guangdong__zhanjiang,广东,湛江市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 guangdong__zhaoqing,广东,肇庆市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -86,7 +86,7 @@ hainan__lingao,海南,临高县,1.0,False,0,0,,a_c fixed at 1 (no qualifying abo
 hainan__wenchang,海南,文昌市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 hebei__baoding,河北,保定市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 hebei__cangzhou,河北,沧州市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-hebei__chengde,河北,承德市,1.324353181793806,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+hebei__chengde,河北,承德市,1.2937026010415145,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 hebei__handan,河北,邯郸市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 hebei__hengshui,河北,衡水市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 hebei__langfang,河北,廊坊市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -94,7 +94,7 @@ hebei__qinhuangdao,河北,秦皇岛市,1.0,False,0,0,,a_c fixed at 1 (no qualify
 hebei__shijiazhuang,河北,石家庄市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 hebei__tangshan,河北,唐山市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 hebei__xingtai,河北,邢台市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-hebei__zhangjiakou,河北,张家口市,1.0171143662905424,True,5,5,2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+hebei__zhangjiakou,河北,张家口市,1.015729283164382,True,5,5,2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 heilongjiang__daqing,黑龙江,大庆市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 heilongjiang__haerbin,黑龙江,哈尔滨市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 heilongjiang__hegang,黑龙江,鹤岗市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -189,7 +189,7 @@ liaoning__anshan,辽宁,鞍山市,1.0,False,0,0,,a_c fixed at 1 (no qualifying a
 liaoning__benxi,辽宁,本溪市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 liaoning__dalian,辽宁,大连市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 liaoning__dandong,辽宁,丹东市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-liaoning__fuxin,辽宁,阜新市,1.1469200312076293,True,4,4,2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+liaoning__fuxin,辽宁,阜新市,1.1476048334035855,True,4,4,2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 liaoning__huludao,辽宁,葫芦岛市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 liaoning__jinzhou,辽宁,锦州市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 liaoning__panjin,辽宁,盘锦市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -198,26 +198,26 @@ liaoning__tieling,辽宁,铁岭市,1.0,False,0,0,,a_c fixed at 1 (no qualifying 
 liaoning__yingkou,辽宁,营口市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 liaoning__zhaoyang,辽宁,朝阳市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 neimenggu__alashan,内蒙古,阿拉善盟,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-neimenggu__baotou,内蒙古,包头市,1.278215479796532,True,2,2,2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
-neimenggu__bayannaoer,内蒙古,巴彦淖尔市,1.355026583975099,True,2,2,2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
-neimenggu__chifeng,内蒙古,赤峰市,1.831946530024356,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+neimenggu__baotou,内蒙古,包头市,1.2922801365996115,True,2,2,2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+neimenggu__bayannaoer,内蒙古,巴彦淖尔市,1.3418881266993763,True,2,2,2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+neimenggu__chifeng,内蒙古,赤峰市,1.7520708427624592,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 neimenggu__eerduosi,内蒙古,鄂尔多斯市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 neimenggu__huhehaote,内蒙古,呼和浩特市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 neimenggu__hulunbeier,内蒙古,呼伦贝尔市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-neimenggu__tongliao,内蒙古,通辽市,1.089694548404622,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+neimenggu__tongliao,内蒙古,通辽市,1.1112589003589843,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 neimenggu__wuhai,内蒙古,乌海市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-neimenggu__wulanchabu,内蒙古,乌兰察布市,1.45065085801865,True,5,5,2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+neimenggu__wulanchabu,内蒙古,乌兰察布市,1.3548827515207544,True,5,5,2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 neimenggu__xilinguolei,内蒙古,锡林郭勒盟,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-neimenggu__xingan,内蒙古,兴安盟,0.8815736135773827,True,4,4,2019;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+neimenggu__xingan,内蒙古,兴安盟,0.8943197824807573,True,4,4,2019;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 ningxia__guyuan,宁夏,固原市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 ningxia__shizuishan,宁夏,石嘴山市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 ningxia__wuzhong,宁夏,吴忠市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 ningxia__yinchuan,宁夏,银川市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-ningxia__zhongwei,宁夏,中卫市,0.9505300884941154,True,11,11,2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+ningxia__zhongwei,宁夏,中卫市,0.9456310422591564,True,11,11,2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 qinghai__haibei,青海,海北藏族自治州,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 qinghai__haidong,青海,海东市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-qinghai__hainan,青海,海南藏族自治州,1.1837421570817015,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
-qinghai__haixi,青海,海西蒙古族藏族自治州,0.861820578487596,True,4,4,2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+qinghai__hainan,青海,海南藏族自治州,1.1803335196161238,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+qinghai__haixi,青海,海西蒙古族藏族自治州,0.8648885655542704,True,4,4,2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 qinghai__huangnan,青海,黄南藏族自治州,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 qinghai__xining,青海,西宁市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 shaanxi__baoji,陕西,宝鸡市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -244,12 +244,12 @@ shandong__yantai,山东,烟台市,1.0,False,0,0,,a_c fixed at 1 (no qualifying a
 shandong__zaozhuang,山东,枣庄市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 shandong__zibo,山东,淄博市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 shanghai__shanghai,上海,上海市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-shanxi__datong,山西,大同市,1.3702165945696472,True,9,9,2015;2016;2017;2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+shanxi__datong,山西,大同市,1.3696855453005354,True,9,9,2015;2016;2017;2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 shanxi__jincheng,山西,晋城市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 shanxi__jinzhong,山西,晋中市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 shanxi__linfen,山西,临汾市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 shanxi__lvliang,山西,吕梁市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-shanxi__shuozhou,山西,朔州市,0.8531410256872969,True,2,2,2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+shanxi__shuozhou,山西,朔州市,0.9593964245288812,True,2,2,2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 shanxi__taiyuan,山西,太原市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 shanxi__xinzhou,山西,忻州市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 shanxi__yangquan,山西,阳泉市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -257,18 +257,18 @@ shanxi__yuncheng,山西,运城市,1.0,False,0,0,,a_c fixed at 1 (no qualifying a
 shanxi__zhangzhi,山西,长治市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 sichuan__guangyuan,四川,广元市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 sichuan__leshan,四川,乐山市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-sichuan__liangshan,四川,凉山彝族自治州,2.9724234456435226,True,9,9,2015;2016;2017;2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+sichuan__liangshan,四川,凉山彝族自治州,2.652050935284056,True,9,9,2015;2016;2017;2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 sichuan__luzhou,四川,泸州市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 sichuan__mianyang,四川,绵阳市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 sichuan__panzhihua,四川,攀枝花市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 sichuan__yaan,四川,雅安市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 sichuan__yibin,四川,宜宾市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 tianjin__tianjin,天津,天津市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-xinjiang__aleitai,新疆,阿勒泰地区,0.7418843798679022,True,4,4,2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+xinjiang__aleitai,新疆,阿勒泰地区,0.738721314461791,True,4,4,2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 xinjiang__bayinguoleng,新疆,巴音郭楞蒙古自治州,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 xinjiang__boertala,新疆,博尔塔拉蒙古自治州,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-xinjiang__changji,新疆,昌吉回族自治州,0.7393581109909955,True,1,1,2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
-xinjiang__hami,新疆,哈密市,0.782753044016843,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+xinjiang__changji,新疆,昌吉回族自治州,0.7074342911054666,True,1,1,2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+xinjiang__hami,新疆,哈密市,0.7665365939166635,True,6,6,2018;2019;2020;2021;2022;2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 xinjiang__hetian,新疆,和田地区,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 xinjiang__kelamayi,新疆,克拉玛依市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 xinjiang__kezileisu,新疆,克孜勒苏柯尔克孜自治州,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
@@ -288,7 +288,7 @@ yunnan__kunming,云南,昆明市,1.0,False,0,0,,a_c fixed at 1 (no qualifying ab
 yunnan__lijiang,云南,丽江市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 yunnan__nujiang,云南,怒江傈僳族自治州,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 yunnan__puer,云南,普洱市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
-yunnan__qujing,云南,曲靖市,0.3816161808571056,True,1,1,2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
+yunnan__qujing,云南,曲靖市,0.4264286254564964,True,1,1,2023,estimated city relative weight; effective month scale = a_c / weighted_mean_a
 yunnan__wenshan,云南,文山壮族苗族自治州,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 yunnan__xishuangbanna,云南,西双版纳傣族自治州,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)
 yunnan__yuxi,云南,玉溪市,1.0,False,0,0,,a_c fixed at 1 (no qualifying above-scale city annual series used in fitting)

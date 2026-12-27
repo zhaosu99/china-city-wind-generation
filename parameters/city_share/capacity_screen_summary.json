@@ -1,32 +1,32 @@
 {
   "date": "2026-12-27",
-  "stage": "after Taizhou onshore-flag and capacity-adjustment-factor repair; Jiangsu K,B refitted",
+  "stage": "after B-by-capacity generation recalibration (lambda=0.3 fixed a_c refit) and re-raking official alignment",
   "period": "2013-2023",
   "capacity_definition": "monthly cumulative onshore+offshore nameplate from city_monthly_wind_capacity.csv; 304 release cities; end-2023 total 469,720.72 MW; 24,838,512 city-hours",
-  "scope": "All 304 cities, including the repaired Jiangsu Taizhou series. Actual monthly capacity table is unchanged; Taizhou onshore adjustment factors were recomputed from the corrected inventory and actual capacity.",
+  "scope": "All 304 cities, 2013-2023; new generation_calibrated and official_aligned_generation; wind_calibrated_generation unchanged; old_aligned is the historical pre-recalibration affine benchmark.",
   "results": {
     "generation_calibrated": {
       "same_month_capacity": {
-        "cities": 285,
-        "hours": 304298,
-        "max_ratio": 14.477346719753546
+        "cities": 237,
+        "hours": 166129,
+        "max_ratio": 3.685657622202125
       },
       "end_2023_capacity": {
-        "cities": 223,
-        "hours": 69625,
-        "max_ratio": 6.223156282114293
+        "cities": 195,
+        "hours": 51360,
+        "max_ratio": 2.8217073769920966
       }
     },
     "official_aligned_generation": {
       "same_month_capacity": {
-        "cities": 286,
-        "hours": 287128,
-        "max_ratio": 15.890009942452338
+        "cities": 253,
+        "hours": 170347,
+        "max_ratio": 6.610659501305735
       },
       "end_2023_capacity": {
-        "cities": 245,
-        "hours": 93278,
-        "max_ratio": 7.407351074171078
+        "cities": 201,
+        "hours": 69786,
+        "max_ratio": 6.610659501305735
       }
     },
     "old_aligned": {
@@ -65,7 +65,22 @@
     "wind_calibrated_new_TWh": 0.3161518951115925,
     "new_Jiangsu_K": 1.35800088809822,
     "new_Jiangsu_B_MWh_per_month": 66470.583023326,
-    "residual": "wind_calibrated_generation now has zero exceedance; generation_calibrated still has 304,298 h exceeding same-month capacity (285 cities), so the upstream flag issue is fixed but the nonphysical hourly shape of the statistical generation correction remains."
+    "residual": "wind_calibrated_generation has zero exceedance; new generation_calibrated still has 166,129 h exceeding same-month capacity (237 cities); new official_aligned has 170,347 h (253 cities)."
   },
-  "withdrawn_screen": "The earlier inventory-capacity screen and all its counts are withdrawn."
+  "withdrawn_screen": "Earlier inventory-capacity screen and all pre-Bcap-recalibration counts are superseded; previous released screens are retained in the pre-promotion backup and in release history.",
+  "Bcap_change": {
+    "B_allocation": "B_p * C_city,total / sum_j C_j,total * (1/N_hours), constant across hours; K,B unchanged",
+    "a_c": "one fixed relative weight per city; 22 estimated, 282 fixed at one; lambda=0.3",
+    "previous_release_generation": {
+      "cities": 285,
+      "hours": 304298,
+      "max_ratio": 14.477346719753546
+    },
+    "previous_release_aligned": {
+      "cities": 286,
+      "hours": 287128,
+      "max_ratio": 15.890009942452338
+    },
+    "hourly_condition": "Exceedance counts are conditional on the constant-per-MW-hour B allocation; alternative within-month allocation would materially change them."
+  }
 }
