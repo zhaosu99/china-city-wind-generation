@@ -1,0 +1,23 @@
+"""City-share generation calibration and official-statistics alignment."""
+
+from .calibration import (
+    add_provincial_affine,
+    compute_calibrated_monthly,
+    fit_city_share_weights,
+)
+from .alignment import (
+    adjusted_targets,
+    align_province_year,
+    months_from_period,
+    rake_nonnegative_matrix,
+)
+
+__all__ = [
+    "add_provincial_affine",
+    "adjusted_targets",
+    "align_province_year",
+    "compute_calibrated_monthly",
+    "fit_city_share_weights",
+    "months_from_period",
+    "rake_nonnegative_matrix",
+]

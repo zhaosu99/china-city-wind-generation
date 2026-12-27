@@ -1,4 +1,12 @@
-# Final M4 workflow: code provenance
+# Earlier wind-speed and provincial-affine workflow: code provenance
+
+**Release-status note.** This document records the original wind-speed and
+provincial-affine production steps. It is retained for audit. The current
+release adds the city-share calibration and official alignment in
+`city_share/`; its three series are `wind_calibrated_generation`,
+`generation_calibrated`, and `official_aligned_generation`. The old names
+`calibration_generation` and `aligned_generation` are retired. See the root
+README and `city_share/README.md` for the current method.
 
 This repository contains the final M4 calibration and reconstruction
 workflow for the manuscript.  The earlier M2/M1 calibration scripts are

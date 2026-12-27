@@ -1,5 +1,13 @@
 # Workflows
 
+**Release-status note.** The workflow below produces the earlier
+wind-speed-calibrated and provincial-affine outputs. The current release adds
+the city-share layer and official alignment documented in the root README and
+`city_share/README.md`. In the current naming the old
+`calibration_generation` is `wind_calibrated_generation`; the old provincial
+`aligned_generation` is superseded by `generation_calibrated` (which adds
+city shares) and `official_aligned_generation`.
+
 The final M4 workflow has five stages.  Stages 0–3 are the calibration;
 stage 4 produces the released city-level dataset.
 

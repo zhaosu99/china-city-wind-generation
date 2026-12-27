@@ -1,160 +1,182 @@
 # China city-level hourly wind power generation reconstruction (1989–2023)
 
-Code accompanying the manuscript **“Hourly Reconstruction of Historical
-Wind Power Generation for China's Cities”**.
+Code accompanying the manuscript **“Hourly Reconstruction of Historical Wind
+Power Generation for China's Cities”**.
 
-The reconstruction produces hourly, city-level wind generation for
-mainland China (1989–2023) from ERA5, the CDMet gridded meteorological
-data, a wind-farm inventory, monthly city capacity records and official
-provincial generation statistics.
+The reconstruction produces hourly, city-level wind generation for mainland
+China (1989–2023). This repository contains the earlier wind-speed and
+provincial generation calibration code and the final city-share calibration
+and official-statistics alignment code.
 
-## Calibration: final M4 method
+## Three release series
 
-The final calibration has two separate stages.
+The current dataset has three cumulative series. The old series names
+`calibration_generation` and `aligned_generation` are retired.
 
-### 1. Wind-speed calibration (M4, wind-only)
+| Series directory | Wind-speed + operational adjustments | Generation-level calibration | Official-statistics alignment |
+|---|---:|---:|---:|
+| `wind_calibrated_generation` | yes | no | no |
+| `generation_calibrated` | yes | yes | no |
+| `official_aligned_generation` | yes | yes | yes, where applicable |
 
-For each province and season, a smooth wind-speed SMAPE surface
-`W(k,b)` is built against the CDMet-constrained benchmark.  The
-one-dimensional valley `b*(k) = argmin_b W(k,b)` is followed and the
-point with the minimum **wind-speed** SMAPE is selected.
+- `wind_calibrated_generation` is the old `calibration_generation` renamed:
+  the direct model output after wind-speed calibration and operational
+  adjustments, before any generation-level calibration.
+- `generation_calibrated` adds the new city-share correction to the old
+  provincial affine calibration. It is the series for independent
+  evaluation.
+- `official_aligned_generation` adds the official city-year and
+  province-month constraints. It is a constrained accounting product, not
+  independent validation data.
 
-**Generation data are not used to select `(k,b)`.**  The old M2
-generation-surface selector is archived under `legacy/`; the final
-calibration path does not import it.  One deprecated illustrative figure
-(`figures/fig04_optimal_kb_example/`) still contains a local copy of the
-M2 helper; it is not part of the calibration pipeline.
+## City-share calibration
 
-Implementation:
-
-```text
-pipeline/m4_selection.py
-pipeline/find_optimal_kb_full_data.py   # compatibility re-export
-```
-
-Final table: `parameters/optimal_kb_M4.csv` (120 rows = 30 calibration
-units × 4 seasons).
-
-### 2. Generation-level calibration (2B)
-
-For each province, `G_corr = K G + B` is fitted to official
-province-month generation over 2013–2023.  The intercept is constrained
-to be non-negative.  The pre-2013 and 2005–2012 branches are described
-in the manuscript.
-
-Implementation:
+The fixed provincial affine relation is the earlier `G_corr = K G + B`.
+For 2013–2023 the city-share correction is applied as
 
 ```text
-drivers/fit_generation_calibration.py
+F(p,m)      = K_p + B_p / X(p,m)
+a_bar(p,m)  = sum_j [ X(j,m) / X(p,m) ] * a_j
+G_cal(c,t)  = G_old(c,t) * a_c / a_bar(p,m)
 ```
 
-Final table: `parameters/gen_correction_M4prod_final.csv`.
+`X(j,m)` is the wind-calibrated monthly generation of city `j`; `G_old` is
+the old provincial-affine aligned series; and `G_cal` is
+`generation_calibrated`. Within each province-month, the weighted mean
+`a_bar` enforces conservation of the old provincial total exactly.
 
-### Cross-validation
+The relative weights `a_c` were fitted on **102 city-year observations in 22
+cities over 2013–2023** (the single 2012 Zhongwei observation is excluded
+because the provincial affine calibration starts in 2013). The objective is
+the sum of squared log annual residual plus `lambda * sum(log(a_c)^2)`.
+Forward-year cross-validation using 2013–2023 selected `lambda = 0.3`.
+All other 282 cities have a fixed weight of one and must not be described as
+city-calibrated. The coefficient `a_c` is a relative weight, not a direct
+annual multiplier; its effective multiplier is `a_c / a_bar(p,m)`.
 
-The CV uses the final 143-period grid (2013–2025; January–February
-merged) and 50 seasonal 80/20 splits.  The M4 selection is fixed before
-each split; `(K,B)` is re-fitted on each training fold.
+## Official alignment
+
+`official_aligned_generation` starts from `generation_calibrated` and applies
+two sets of constraints for 2013–2023:
+
+1. city-year annual totals equal official values for the 102 anchored
+   city-year observations in 67 province-years;
+2. every official province-month period equals its published value for 319
+   of 330 calibrated province-years.
+
+For province-years that contain anchored city-years, the city × period
+matrix is found by non-negative iterative proportional fitting (raking).
+For the remaining complete province-years without anchors, the official
+province-period totals are distributed in proportion to calibrated city
+monthly shares. When January and February are jointly reported, they are
+one official period.
+
+The following limitations are part of the method definition:
+
+- 11 province-years have incomplete or non-positive official monthly
+  values and remain at `generation_calibrated`: Beijing 2019–2023, Sichuan
+  2013–2014, Guangxi 2013, Jiangxi 2013, Henan 2015, Qinghai 2013.
+- In three province-years the anchored city annual values alone exceed the
+  official monthly-table annual total, so the province target is raised to
+  anchored city totals plus the calibrated annual total of other cities:
+  Sichuan 2015, Qinghai 2020, and Qinghai 2021. The precise values are in
+  `parameters/city_share/province_year_target_adjustments.csv`.
+- The physical capacity screen still finds hours above end-2023 city
+  capacity in all three series (most severely in the aligned series). See
+  `city_share/README.md`. This is not fixed by statistical
+  alignment.
+
+## New code
 
 ```text
-drivers/cv_m4.py
-drivers/cv_base.py
+city_share/calibration.py   province affine helper, city-share calculation,
+                            ridge fitting and forward diagnostics helpers
+city_share/alignment.py     period parsing, non-negative raking and the
+                            documented upward-target fallback
+city_share/README.md         mathematical and data contract details
+tests/test_city_share.py     unit tests for conservation, margins, bounds,
+                            feasibility, fallback and weight fitting
+parameters/city_share/       frozen parameters and audit tables
 ```
+
+The actual production release uses the frozen tables in
+`parameters/city_share/`; the code here lets one reproduce and test the
+calculations. The release is arranged as
+`city_generation/{wind_calibrated_generation,generation_calibrated,official_aligned_generation}/`.
+The per-city `a_c` table is
+`parameters/city_share/city_share_weights.csv`.
+
+## Existing wind-speed and provincial calibration pipeline
+
+The following parts remain the valid upstream stages and are documented in
+`workflows/README.md` and `docs/provenance.md`:
+
+### Wind-speed calibration (M4, wind-only)
+
+For each province and season, a smooth wind-speed SMAPE surface `W(k,b)` is
+built against the CDMet-constrained benchmark. The one-dimensional valley
+`b*(k) = argmin_b W(k,b)` is followed and the point with the minimum
+**wind-speed** SMAPE is selected. Generation data are not used to select
+`(k,b)`. Implementation: `pipeline/m4_selection.py`; final table:
+`parameters/optimal_kb_M4.csv`.
+
+### Provincial generation-level calibration
+
+For each province, the old `G_corr = K G + B` was fitted to official
+province-month generation over 2013–2023 with `B >= 0`. This provincial
+stage remains the first generation-level layer. Implementation:
+`drivers/fit_generation_calibration.py`; parameter table:
+`parameters/gen_correction_M4prod_final.csv`.
+
+The earlier release builder `drivers/build_final_city.py` produced the old
+provincial-affine `aligned_generation`; it is retained for audit but its
+output is **not** the new `official_aligned_generation`. The current
+city-share layer supersedes it for 2013–2023.
+
+### Cross-validation (earlier provincial stage)
+
+The K,B CV uses the final 143-period grid (2013–2025; January–February
+merged) and 50 seasonally stratified 80/20 splits. The M4 selection is fixed
+before each split; `(K,B)` is re-fitted on each training fold. See
+`drivers/cv_m4.py`, `drivers/cv_base.py`.
 
 ## Repository layout
 
 ```text
-pipeline/       core reconstruction modules and the M4 selector
-drivers/        CV, production generation fit and city-level drivers
-validation/     §4.4 out-of-sample validation and Figures 11-15 code
-figures/        final figure-rendering scripts (Figures 1-15)
+pipeline/       core reconstruction modules and M4 selection
+drivers/        CV, provincial generation fit and old production drivers
+city_share/     city-share calibration, raking and alignment core
+validation/     provincial out-of-sample validation and earlier figures
+figures/        earlier figure-rendering scripts
 workflows/      calibration, validation and production entry points
-parameters/     final M4 parameter tables
-tests/          unit tests for the M4 selector, CV grid and fit
-legacy/         old M2 scripts, kept only for audit; not on the final path
-docs/           provenance and code map
+parameters/     wind-speed/K,B tables and city-share parameters
+tests/          unit tests for all stages
+legacy/         old M2 scripts, kept only for audit
+docs/           provenance, code map and city-share method notes
 ```
 
-## Reproducing the calibration
+## Checks
 
-The expected input layout and commands are in
-[`workflows/README.md`](workflows/README.md).  In short:
+Run the new tests with:
 
 ```bash
-export WINDPAPER_ROOT="$PWD"
-bash workflows/run_calibration.sh
+python -m pytest -q tests/test_city_share.py
 ```
 
-The important checks are:
-
-1. `pipeline/m4_selection.py` reads only the wind-error surface and
-   derives the valley from it; generation CSVs are used only to
-   enumerate province/season pairs.
-2. `drivers/cv_m4.py` uses 2013–2025 and 50 seasonally stratified
-   splits (29 test periods each).
-3. `drivers/fit_generation_calibration.py` uses the production
-   2013–2023 fit and enforces `B >= 0`.
-
-## Production
-
-The final production has two stages.  First, `pipeline/panel.py --steps 9`
-applies the M4 wind calibration and writes `calibrated_gen`:
+The full suite also covers the earlier wind-only selection, non-negative
+intercept, CV grid and production fit:
 
 ```bash
-sbatch workflows/run_full.slurm
+python -m pytest -q tests
 ```
-
-Second, `drivers/build_final_city.py` applies the generation-level
-calibration to produce `city_final`:
-
-```bash
-python drivers/build_final_city.py
-```
-
-The 2024–2025 application is `workflows/run_2425.slurm`.
-
-## Validation and figures
-
-The §4.4 out-of-sample validation (2013–2023, 2024, 2025) and the
-Figures 11–15 code are in `validation/`; the complete final figure code
-for Figures 1–15 is under `figures/`.  Run the validation/figures with:
-
-```bash
-bash workflows/run_validation.sh
-```
-
-Inputs and output locations are in `validation/README.md` and
-`figures/README.md`.
-
-## Final parameter provenance
-
-| File | Meaning |
-|---|---|
-| `parameters/optimal_kb_M4.csv` | final M4 `(k,b)`; matches the HPC M4 selection table exactly |
-| `parameters/gen_correction_M4prod_final.csv` | released production `(K,B)` for 2013–2023 (post-Feb-fix file) |
-| `parameters/pre2012_official.csv` | national annual totals used for 2005–2012 |
-
-See [`docs/provenance.md`](docs/provenance.md) for the HPC paths,
-final-production log, SHA256 checksums and the distinction between the
-released production `(K,B)` table and the separate CV output.
-
-## Validation
-
-- The M4 selector reproduces all 120 final `(k,b)` values from the
-  wind-valley paths (max difference 0.0 for `k`, `b`, `w_smape`).
-- A full 2013–2025 CV split on the HPC enumeration data completed with
-  30 provinces and 120 province-season selections.
-- `python -m pytest -q tests` covers the wind-only selection,
-  non-negative intercept, 143-period grid and production fit.
 
 ## Data and code availability
 
-The reconstructed dataset is archived separately; this repository does
-not redistribute ERA5, CDMet, the wind-farm inventory or official
-statistics.  Input paths are configured through `WINDPAPER_*`
-environment variables (`config.example.env`).
+The three reconstructed series and their parameters are archived separately;
+this repository does not redistribute ERA5, CDMet, the wind-farm inventory
+or official statistics. Input paths for the upstream pipeline are configured
+through `WINDPAPER_*` environment variables (`config.example.env`).
 
 ## License and citation
 
-Code: MIT (`LICENSE`).  Dataset: CC BY 4.0.  Citation metadata:
-`CITATION.cff`.
+Code: MIT (`LICENSE`). Dataset: CC BY 4.0. Citation metadata: `CITATION.cff`.
