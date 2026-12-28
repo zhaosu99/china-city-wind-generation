@@ -16,7 +16,7 @@ Power Generation for China's Cities”**.
 > Updated parameter tables and validation diagnostics are bundled under
 > `parameters/`.
 
-## Released city-level layout (v5.8 package)
+## Released layout (v5.8 package)
 
 The current release has one NetCDF4 file and one same-city CSV companion for each
 city in each of the three series:
@@ -51,11 +51,17 @@ omitted rather than written as empty rows or zeros; this affects only early
 authoritative full array; the CSV carries the three hourly generation
 technologies but not monthly aggregates or coefficients.
 
-The umbrella reserves a top-level `county/` layer for a separate exploratory
-annex. It is **not included in the current city package**: county values require
-HPC aggregation from farm-level results and must be labelled as not
-independently calibrated or validated. The city archive contains no county data
-or placeholder tables.
+The umbrella also has a separate `county/` exploratory annex. It contains 1,428
+county NetCDF files (counties with at least one mapped wind farm among all 304
+cities) plus lookup, farm-to-county crosswalk and QC tables. County values are a
+model-derived constrained disaggregation of the city-level
+`generation_calibrated` series; they are **not independently calibrated or
+validated against county observations** and must be used with that caveat.
+Summing counties reproduces the city series by construction, which is not an
+accuracy validation. The county annex is NetCDF-only: no per-county CSV mirrors
+are supplied because they would be impractically large. The separate city
+archive remains city-only and unchanged; county data are delivered in their own
+archive.
 
 The reconstruction produces hourly, city-level wind generation for mainland
 China (1989–2023). This repository contains the earlier wind-speed and
