@@ -19,6 +19,10 @@ from pypinyin import Style, lazy_pinyin
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_FIGURES_ROOT = Path(__file__).resolve().parents[1]
+if str(_FIGURES_ROOT) not in sys.path:
+	sys.path.insert(0, str(_FIGURES_ROOT))
+from release_layout import city_id_from_nc, city_nc_files
 
 # Single source of truth for the province -> grid mapping and the 蒙东/蒙西 split:
 # <paper_root>\plot_paper_v2\_lib\grid_map.py  (added 2026-10-14 by the grid-mapping
@@ -351,9 +355,9 @@ def _discover_city_nc_files(city_root: str | Path) -> list[Path]:
 	city_root = Path(city_root)
 	if not city_root.exists():
 		raise FileNotFoundError(f"city_root does not exist: {city_root}")
-	paths = sorted(city_root.glob("*__*/full_year/gen.nc"))
+	paths = city_nc_files(city_root)
 	if not paths:
-		raise FileNotFoundError(f"No city full_year gen.nc files found under: {city_root}")
+		raise FileNotFoundError(f"No city-level NetCDF files found under: {city_root}")
 	return paths
 
 
@@ -372,7 +376,7 @@ def _resolve_province_group(province_key: str, province_label: str, city_key: st
 def _load_city_daily_long(city_root: str | Path) -> pd.DataFrame:
 	records: list[pd.DataFrame] = []
 	for nc_path in _discover_city_nc_files(city_root):
-		city_dir = nc_path.parent.parent.name
+		city_dir = city_id_from_nc(nc_path)
 		province_key, city_key = city_dir.split("__", maxsplit=1)
 		ds = _open_dataset_with_fallback(nc_path)
 		if "total_gen" not in ds.data_vars or "time" not in ds["total_gen"].dims:

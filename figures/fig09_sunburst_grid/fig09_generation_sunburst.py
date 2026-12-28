@@ -53,6 +53,7 @@ if str(_HERE.parent) not in sys.path:
 if str(_HERE.parent / "_lib") not in sys.path:
     sys.path.insert(0, str(_HERE.parent / "_lib"))
 import config_paths as _cfg  # noqa: E402
+from release_layout import city_id_from_nc, city_nc_files  # noqa: E402
 import grid_map as _grid_map  # noqa: E402  (single source of truth for 香港 / 蒙东)
 
 
@@ -357,7 +358,7 @@ def _discover_city_nc_files(root_dir: Path) -> list[Path]:
 	if not city_root.exists():
 		raise FileNotFoundError(f"city directory does not exist: {city_root}")
 
-	nc_paths = sorted(city_root.glob("*/full_year/gen.nc"))
+	nc_paths = city_nc_files(city_root)
 	if not nc_paths:
 		raise FileNotFoundError(f"no city generation files found under: {city_root}")
 	return nc_paths
@@ -824,7 +825,7 @@ def build_generation_sunburst_dataframe(
 			city_name = _canonical_city_name(ds.attrs.get("city_short_name"))
 			province_label, grid_name = _province_label_and_grid(province_name, city_name)
 			generation_value = _extract_generation_value(ds, selector_kind, selector_parts, variable_prefix, province_name)
-			city_label = _format_city_slug(nc_path.parent.parent.name)
+			city_label = _format_city_slug(city_id_from_nc(nc_path))
 
 		if generation_value <= min_value:
 			continue
@@ -833,7 +834,7 @@ def build_generation_sunburst_dataframe(
 			{
 				"grid": _display_name(grid_name, GRID_NAME_EN, language),
 				"province": _display_name(province_label, PROVINCE_NAME_EN, language),
-				"city": _city_display_name(nc_path.parent.parent.name, city_name, language),
+				"city": _city_display_name(city_id_from_nc(nc_path), city_name, language),
 				"city_cn": city_name,
 				"city_en": city_label,
 				"generation_mwh": generation_value,
@@ -882,7 +883,7 @@ def build_generation_type_sunburst_dataframe(
 			records.append(
 				{
 					"province": _display_name(province_label, PROVINCE_NAME_EN, language),
-					"city": _city_display_name(nc_path.parent.parent.name, city_name, language),
+					"city": _city_display_name(city_id_from_nc(nc_path), city_name, language),
 					"type": type_label,
 					"generation_mwh": generation_value,
 				}

@@ -16,6 +16,28 @@ Power Generation for China's Cities”**.
 > Updated parameter tables and validation diagnostics are bundled under
 > `parameters/`.
 
+## Released NetCDF layout (flat, v5.8 package)
+
+The current release has one NetCDF4 file per city in each of the three series:
+
+```text
+city_generation_v58_flat/
+├── wind_calibrated_generation/<city_id>.nc
+├── generation_calibrated/<city_id>.nc
+├── official_aligned_generation/<city_id>.nc
+├── calibration_parameters/
+├── MANIFEST_SHA256.csv
+└── README.md
+```
+
+Here `city_id` is the lowercase-pinyin city identifier with a double
+underscore, e.g. `generation_calibrated/anhui__anqing.nc`; it is also the
+filename stem. There is no per-city subdirectory or `full_year/gen.nc` suffix.
+The figures use `figures/release_layout.py`, which reads this flat layout and
+retains a read-only fallback for the older nested archive. The packaged data
+README and checksum manifest travel with the archive and should be preferred
+over any path mentioned in older working notes.
+
 The reconstruction produces hourly, city-level wind generation for mainland
 China (1989–2023). This repository contains the earlier wind-speed and
 provincial generation calibration code and the final city-share calibration

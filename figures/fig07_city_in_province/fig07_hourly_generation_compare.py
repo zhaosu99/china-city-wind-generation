@@ -15,6 +15,7 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
 	sys.path.insert(0, str(_HERE.parent))
 import config_paths as _cfg  # noqa: E402
+from release_layout import city_id_from_nc, city_nc_files  # noqa: E402
 
 # Single source of truth for the 蒙东/蒙西 split and the study-wide 香港 exclusion.
 # Do NOT re-declare these sets here (2026-10 audit: 47 hand-copied variants, 36 wrong).
@@ -169,9 +170,9 @@ def _discover_city_nc_files(city_root: str | Path) -> list[Path]:
 	city_root = Path(city_root)
 	if not city_root.exists():
 		raise FileNotFoundError(f"city_root does not exist: {city_root}")
-	paths = sorted(city_root.glob("*/full_year/gen.nc"))
+	paths = city_nc_files(city_root)
 	if not paths:
-		raise FileNotFoundError(f"No city full_year gen.nc files found under: {city_root}")
+		raise FileNotFoundError(f"No city-level NetCDF files found under: {city_root}")
 	return paths
 
 
@@ -181,12 +182,13 @@ def _discover_city_dir_names(city_root: str | Path) -> set[str]:
 		# Optional source: absent directories are skipped by the caller rather
 		# than aborting the figure.  Never raise from here.
 		return set()
+	city_root = Path(city_root)
+	if not city_root.exists():
+		return set()
 	return {
-		path.name
-		for path in city_root.iterdir()
-		if path.is_dir()
-		and (path / "full_year" / "gen.nc").exists()
-		and _normalize_label(path.name.split("__", maxsplit=1)[0]) not in (EXCLUDED_REGIONS | EXCLUDED_CITY_KEYS)
+		city_id_from_nc(path)
+		for path in city_nc_files(city_root)
+		if _normalize_label(city_id_from_nc(path).split("__", maxsplit=1)[0]) not in (EXCLUDED_REGIONS | EXCLUDED_CITY_KEYS)
 	}
 
 
@@ -245,7 +247,7 @@ def _load_source_province_generation(
 	province_monthly_series_map: dict[str, pd.Series] = {}
 
 	for nc_path in _discover_city_nc_files(city_root):
-		city_dir = nc_path.parent.parent.name
+		city_dir = city_id_from_nc(nc_path)
 		if allowed_city_dirs is not None and city_dir not in allowed_city_dirs:
 			continue
 		province_key, city_key = city_dir.split("__", maxsplit=1)

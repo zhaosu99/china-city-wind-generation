@@ -26,6 +26,7 @@ if str(PROJECT_ROOT / "_lib") not in sys.path:
 	sys.path.insert(0, str(PROJECT_ROOT / "_lib"))
 
 import config_paths as _cfg  # noqa: E402
+from release_layout import city_id_from_nc, city_nc_files  # noqa: E402
 
 # Vendored copy of `code.indices.smape` (byte-identical to
 # D:\HKU PhD\wind data paper\CalculationCode\indices.py; the `code` package did
@@ -161,9 +162,9 @@ def _discover_city_nc_files(city_root: str | Path) -> list[Path]:
 	city_root = Path(city_root)
 	if not city_root.exists():
 		raise FileNotFoundError(f"city_root does not exist: {city_root}")
-	paths = sorted(city_root.glob("*__*/full_year/gen.nc"))
+	paths = city_nc_files(city_root)
 	if not paths:
-		raise FileNotFoundError(f"No city full_year gen.nc files found under: {city_root}")
+		raise FileNotFoundError(f"No city-level NetCDF files found under: {city_root}")
 	return paths
 
 
@@ -185,7 +186,7 @@ def _load_province_monthly(root: str | Path) -> pd.DataFrame:
 	records: list[pd.DataFrame] = []
 	for nc_path in _discover_city_nc_files(root):
 		dataset = _open_dataset_with_fallback(nc_path)
-		province_label = _normalize_label(dataset.attrs.get("province_short_name", nc_path.parent.parent.name.split("__", maxsplit=1)[0]))
+		province_label = _normalize_label(dataset.attrs.get("province_short_name", city_id_from_nc(nc_path).split("__", maxsplit=1)[0]))
 		monthly_series = _monthly_series_from_dataset(dataset, nc_path)
 		frame = monthly_series.rename("generation_mwh").reset_index()
 		frame.columns = ["time", "generation_mwh"]

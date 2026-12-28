@@ -19,6 +19,7 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
 import config_paths as _cfg  # noqa: E402
+from release_layout import city_id_from_nc, city_nc_files  # noqa: E402
 
 
 DEFAULT_TOP_N = 20
@@ -104,8 +105,8 @@ def slug_to_label(city_slug: str) -> str:
 def load_annual_city_generation(city_root: Path) -> pd.DataFrame:
 	city_series: dict[str, pd.Series] = {}
 
-	for nc_path in sorted(city_root.glob("*/full_year/gen.nc")):
-		city_slug = nc_path.parents[1].name
+	for nc_path in city_nc_files(city_root):
+		city_slug = city_id_from_nc(nc_path)
 		ds = open_dataset_with_fallback(nc_path)
 		try:
 			if "total_monthly_gen" in ds.data_vars and "date" in ds.coords:
