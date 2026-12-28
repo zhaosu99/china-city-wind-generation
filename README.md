@@ -18,13 +18,14 @@ Power Generation for China's Cities”**.
 
 ## Released NetCDF layout (flat, v5.8 package)
 
-The current release has one NetCDF4 file per city in each of the three series:
+The current release has one NetCDF4 file and one same-city CSV companion for each
+city in each of the three series:
 
 ```text
 city_generation_v58_flat/
-├── wind_calibrated_generation/<city_id>.nc
-├── generation_calibrated/<city_id>.nc
-├── official_aligned_generation/<city_id>.nc
+├── wind_calibrated_generation/<city_id>.nc + <city_id>.csv
+├── generation_calibrated/<city_id>.nc + <city_id>.csv
+├── official_aligned_generation/<city_id>.nc + <city_id>.csv
 ├── calibration_parameters/
 ├── MANIFEST_SHA256.csv
 └── README.md
@@ -37,6 +38,16 @@ The figures use `figures/release_layout.py`, which reads this flat layout and
 retains a read-only fallback for the older nested archive. The packaged data
 README and checksum manifest travel with the archive and should be preferred
 over any path mentioned in older working notes.
+
+Each CSV is a long-format hourly mirror of its paired NetCDF with columns, in
+order, `technology,year,month,day,hour,generation`. `technology` is `total`,
+`onshore` or `offshore`; rows are grouped in that order. `hour` is the UTC hour
+1–24 and `generation` is hourly MWh. `total` rows are always present even for
+single-technology cities. Hours where the corresponding NetCDF value is NaN are
+omitted rather than written as empty rows or zeros; this affects only early
+`offshore` hours in the 27 offshore-capable cities. NetCDF remains the
+authoritative full array; the CSV carries the three hourly generation
+technologies but not monthly aggregates or coefficients.
 
 The reconstruction produces hourly, city-level wind generation for mainland
 China (1989–2023). This repository contains the earlier wind-speed and
