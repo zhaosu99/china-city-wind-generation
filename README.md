@@ -16,23 +16,25 @@ Power Generation for China's Cities”**.
 > Updated parameter tables and validation diagnostics are bundled under
 > `parameters/`.
 
-## Released NetCDF layout (flat, v5.8 package)
+## Released city-level layout (v5.8 package)
 
 The current release has one NetCDF4 file and one same-city CSV companion for each
 city in each of the three series:
 
 ```text
-city_generation_v58_flat/
-├── wind_calibrated_generation/<city_id>.nc + <city_id>.csv
-├── generation_calibrated/<city_id>.nc + <city_id>.csv
-├── official_aligned_generation/<city_id>.nc + <city_id>.csv
-├── calibration_parameters/
-├── MANIFEST_SHA256.csv
-└── README.md
+china_wind_generation_v58/
+├── README.md
+└── city/
+    ├── wind_calibrated_generation/<city_id>.nc + <city_id>.csv
+    ├── generation_calibrated/<city_id>.nc + <city_id>.csv
+    ├── official_aligned_generation/<city_id>.nc + <city_id>.csv
+    ├── calibration_parameters/
+    ├── MANIFEST_SHA256.csv
+    └── README.md
 ```
 
 Here `city_id` is the lowercase-pinyin city identifier with a double
-underscore, e.g. `generation_calibrated/anhui__anqing.nc`; it is also the
+underscore, e.g. `city/generation_calibrated/anhui__anqing.nc`; it is also the
 filename stem. There is no per-city subdirectory or `full_year/gen.nc` suffix.
 The figures use `figures/release_layout.py`, which reads this flat layout and
 retains a read-only fallback for the older nested archive. The packaged data
@@ -48,6 +50,12 @@ omitted rather than written as empty rows or zeros; this affects only early
 `offshore` hours in the 27 offshore-capable cities. NetCDF remains the
 authoritative full array; the CSV carries the three hourly generation
 technologies but not monthly aggregates or coefficients.
+
+The umbrella reserves a top-level `county/` layer for a separate exploratory
+annex. It is **not included in the current city package**: county values require
+HPC aggregation from farm-level results and must be labelled as not
+independently calibrated or validated. The city archive contains no county data
+or placeholder tables.
 
 The reconstruction produces hourly, city-level wind generation for mainland
 China (1989–2023). This repository contains the earlier wind-speed and
